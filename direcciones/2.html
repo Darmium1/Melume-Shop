@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirección 2 · Etiqueta · MeLuMe Showroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  /* Dirección 2 — Etiqueta. La etiqueta colgante de la prenda como sistema: blanco, filete negro, pastel en las etiquetas. */
+  :root { --palido:#F8EEEC; --pastel:#EECBD0; --lila:#A8869F; --negro:#16121A; --blanco:#FFFFFF; --hueso:#EDE7E3; --gris:#5F575B;
+    --pad:clamp(1rem,3.2vw,3.5rem); --filete:1px solid var(--negro); --disp:"Bricolage Grotesque",system-ui,sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--blanco); color:var(--negro); font:400 1.0625rem/1.5 "Figtree",system-ui,sans-serif; }
+  a { color:inherit; }
+  :focus-visible { outline:2px solid var(--negro); outline-offset:3px; }
+
+  /* Menú con selector segmentado */
+  .menu { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.85rem var(--pad); border-bottom:var(--filete); }
+  .marca { display:flex; align-items:center; gap:.55rem; text-decoration:none; font:700 1.05rem var(--disp); letter-spacing:.01em; }
+  .marca svg { width:2.25rem; height:2.25rem; flex:none; }
+  .seg { display:inline-flex; border:var(--filete); border-radius:.5rem; overflow:hidden; list-style:none; margin:0; padding:0; }
+  .seg li + li { border-left:var(--filete); }
+  .seg a { display:block; padding:.5rem 1rem; text-decoration:none; font-weight:500; min-height:2.5rem; }
+  .seg a[aria-current] { background:var(--pastel); font-weight:600; }
+  .seg a:hover:not([aria-current]) { background:var(--palido); }
+  .pedido { display:inline-flex; align-items:center; gap:.5rem; min-height:2.5rem; padding:.45rem .9rem; background:var(--negro); color:var(--blanco); border-radius:.5rem; text-decoration:none; font-weight:600; }
+  .pedido span { display:inline-grid; place-items:center; min-width:1.4rem; height:1.4rem; border-radius:50%; background:var(--pastel); color:var(--negro); font-size:.85rem; }
+
+  /* Hero: titular a la izquierda, etiqueta colgante con el selector a la derecha */
+  .hero { display:grid; grid-template-columns:1.25fr 1fr; border-bottom:var(--filete); }
+  .hero > * { padding:clamp(2rem,5vw,5rem) var(--pad); }
+  h1 { margin:0 0 1.25rem; font:800 clamp(2.6rem,6.2vw,6.25rem)/.95 var(--disp); letter-spacing:-.025em; max-width:12ch; }
+  .bajada { margin:0; max-width:40ch; font-size:clamp(1.0625rem,1.3vw,1.25rem); }
+  .tag-wrap { border-left:var(--filete); background:var(--palido); display:grid; align-content:center; }
+  .tag { position:relative; background:var(--pastel); border:var(--filete); border-radius:.9rem; padding:3rem 1.5rem 1.5rem; max-width:26rem; }
+  .tag::before { content:""; position:absolute; top:1rem; left:50%; width:.9rem; height:.9rem; margin-left:-.45rem; border-radius:50%; background:var(--palido); border:var(--filete); }
+  .tag p { margin:0 0 1rem; font:700 1.35rem/1.2 var(--disp); }
+  .tag ul { list-style:none; margin:0; padding:0; border-top:var(--filete); }
+  .tag li { border-bottom:var(--filete); }
+  .tag a { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.85rem 0; text-decoration:none; font:700 clamp(1.5rem,2.4vw,2rem)/1 var(--disp); }
+  .tag a small { font:400 .95rem "Figtree",sans-serif; }
+  .tag a[aria-current] { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.2em; }
+  .tag .envio { margin:1.1rem 0 0; font:500 .975rem/1.4 "Figtree",sans-serif; }
+
+  /* Categorías: casilleros con filete */
+  section { padding:clamp(2.5rem,6vw,5rem) var(--pad); border-bottom:var(--filete); }
+  h2 { margin:0 0 1.5rem; font:800 clamp(1.8rem,3.4vw,3rem)/1 var(--disp); letter-spacing:-.02em; }
+  .cats { display:grid; grid-template-columns:repeat(2,1fr); list-style:none; margin:0; padding:0; border-top:var(--filete); border-left:var(--filete); }
+  .cats li { border-right:var(--filete); border-bottom:var(--filete); }
+  .cats a { display:flex; flex-direction:column; justify-content:space-between; gap:1.75rem; min-height:7rem; padding:1rem; text-decoration:none; font:700 clamp(1.15rem,1.8vw,1.5rem)/1.1 var(--disp); }
+  .cats a span { font:400 .95rem "Figtree",sans-serif; color:var(--gris); }
+  .cats a:hover { background:var(--palido); }
+
+  /* Productos: foto con filete + etiqueta pastel con precio grande */
+  .grilla { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(.75rem,1.6vw,1.5rem); }
+  .prod { border:var(--filete); border-radius:.5rem; overflow:hidden; display:flex; flex-direction:column; }
+  .foto { aspect-ratio:4/5; background:var(--hueso); display:grid; place-items:center; color:var(--gris); font-size:.85rem; text-align:center; border-bottom:var(--filete); }
+  .info { padding:.85rem; display:flex; flex-direction:column; gap:.55rem; flex:1; }
+  .prod h3 { margin:0; font:600 1.05rem/1.25 "Figtree",sans-serif; }
+  .ej { font-size:.8rem; color:var(--gris); }
+  .etiq { background:var(--pastel); border-radius:.35rem; padding:.55rem .7rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.4rem; }
+  .precio { font:800 clamp(1.3rem,2vw,1.6rem)/1 var(--disp); letter-spacing:-.01em; }
+  .talles { display:flex; gap:.25rem; list-style:none; margin:0; padding:0; }
+  .talles li { min-width:1.85rem; padding:.15rem .3rem; border:var(--filete); border-radius:.25rem; text-align:center; font-size:.8rem; background:var(--blanco); }
+  .nota { margin:0; font-size:.9rem; color:var(--gris); }
+  .btn { margin-top:auto; min-height:2.75rem; border:0; border-radius:.4rem; background:var(--negro); color:var(--blanco); font:600 .975rem "Figtree",sans-serif; cursor:pointer; transition:transform .12s; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn:active { transform:scale(.97); }
+
+  footer { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); border-bottom:var(--filete); }
+  footer p { margin:0; padding:1.75rem var(--pad); border-right:var(--filete); }
+  footer b { display:block; font:700 1.2rem var(--disp); margin-bottom:.3rem; }
+  .ficha { padding:2rem var(--pad) 3rem; font-size:.9rem; color:var(--gris); }
+  .ficha ul { display:flex; flex-wrap:wrap; gap:.75rem 1.5rem; list-style:none; margin:.75rem 0 0; padding:0; }
+  .ficha i { display:inline-block; width:1rem; height:1rem; border-radius:.2rem; vertical-align:-.15rem; margin-right:.4rem; border:var(--filete); }
+
+  @media (min-width:900px) { .grilla { grid-template-columns:repeat(4,minmax(0,1fr)); } .cats { grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:820px) {
+    .hero { grid-template-columns:1fr; }
+    .tag-wrap { border-left:0; border-top:var(--filete); }
+    .menu { flex-wrap:wrap; }
+    .menu nav { order:3; width:100%; }
+    .seg { display:flex; width:100%; }
+    .seg li { flex:1; text-align:center; }
+    .marca span { display:none; }
+  }
+  @media (prefers-reduced-motion:reduce) { .btn { transition:none; } }
+</style>
+</head>
+<body>
+<header class="menu">
+  <a class="marca" href="#" aria-label="MeLuMe Showroom, inicio">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 46 24 24 46 2 24Z" fill="none" stroke="#A8869F" stroke-width="1.5"/><path d="M24 7 41 24 24 41 7 24Z" fill="none" stroke="#A8869F" stroke-width=".8"/><text x="24" y="30.5" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#A8869F">M</text></svg>
+    <span>MELUME · SHOP</span>
+  </a>
+  <nav aria-label="Líneas"><ul class="seg">
+    <li><a href="#" aria-current="page">Mujer</a></li><li><a href="#">Hombre</a></li><li><a href="#">Kids</a></li>
+  </ul></nav>
+  <a class="pedido" href="#">Pedido <span>0</span></a>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <h1>Ropa para toda la casa, con precio a la vista</h1>
+      <p class="bajada">Mujer y talles grandes, hombre y kids en un showroom de Posadas. Armás el pedido acá y lo cerramos juntos por WhatsApp.</p>
+    </div>
+    <div class="tag-wrap">
+      <div class="tag">
+        <p>¿Para quién buscás?</p>
+        <ul>
+          <li><a href="#" aria-current="page">Mujer <small>@melume.shop</small></a></li>
+          <li><a href="#">Hombre <small>@melume_men</small></a></li>
+          <li><a href="#">Kids <small>@bebitos.mv</small></a></li>
+        </ul>
+        <p class="envio">Envíos a domicilio en Posadas y Garupá. También podés retirar en el showroom.</p>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="t-cat">
+    <h2 id="t-cat">Categorías</h2>
+    <ul class="cats">
+      <li><a href="#">Vestidos y faldas <span>Mujer</span></a></li>
+      <li><a href="#">Remeras y tops <span>Mujer</span></a></li>
+      <li><a href="#">Talles grandes <span>Mujer</span></a></li>
+      <li><a href="#">Camisas <span>Hombre</span></a></li>
+      <li><a href="#">Jeans y pantalones <span>Todas las líneas</span></a></li>
+      <li><a href="#">Bebés <span>Kids</span></a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t-dest">
+    <h2 id="t-dest">Recién llegados</h2>
+    <div class="grilla">
+      <article class="prod"><div class="foto" role="img" aria-label="Foto pendiente">[FOTO PENDIENTE]<br>4:5</div><div class="info">
+        <h3>Vestido midi de lino</h3><span class="ej">[PRODUCTO DE EJEMPLO]</span>
+        <div class="etiq"><span class="precio">$32.900</span><ul class="talles" aria-label="Talles"><li>S</li><li>M</li><li>L</li></ul></div>
+        <p class="nota">Envío a Posadas y Garupá</p><button class="btn" type="button">Agregar al pedido</button></div></article>
+      <article class="prod"><div class="foto" role="img" aria-label="Foto pendiente">[FOTO PENDIENTE]<br>4:5</div><div class="info">
+        <h3>Jean mom tiro alto</h3><span class="ej">[PRODUCTO DE EJEMPLO]</span>
+        <div class="etiq"><span class="precio">$29.500</span><ul class="talles" aria-label="Talles"><li>38</li><li>44</li><li>50</li></ul></div>
+        <p class="nota">Envío a Posadas y Garupá</p><button class="btn" type="button">Agregar al pedido</button></div></article>
+      <article class="prod"><div class="foto" role="img" aria-label="Foto pendiente">[FOTO PENDIENTE]<br>4:5</div><div class="info">
+        <h3>Camisa de lino</h3><span class="ej">[PRODUCTO DE EJEMPLO]</span>
+        <div class="etiq"><span class="precio">$27.900</span><ul class="talles" aria-label="Talles"><li>M</li><li>L</li><li>XL</li></ul></div>
+        <p class="nota">Envío a Posadas y Garupá</p><button class="btn" type="button">Agregar al pedido</button></div></article>
+      <article class="prod"><div class="foto" role="img" aria-label="Foto pendiente">[FOTO PENDIENTE]<br>4:5</div><div class="info">
+        <h3>Conjunto de algodón para bebé</h3><span class="ej">[PRODUCTO DE EJEMPLO]</span>
+        <div class="etiq"><span class="precio">$15.900</span><ul class="talles" aria-label="Talles en meses"><li>3m</li><li>6m</li><li>12m</li></ul></div>
+        <p class="nota">Envío a Posadas y Garupá</p><button class="btn" type="button">Agregar al pedido</button></div></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>Showroom</b>Eva Perón y Tambor de Tacuarí, Posadas. <a href="https://maps.app.goo.gl/V5D1yMTnMqdu45Dk9">Cómo llegar</a></p>
+  <p><b>Horarios</b>Lunes a sábado de 8 a 20 hs · Domingo de 9 a 13 hs</p>
+  <p><b>WhatsApp</b><a href="https://wa.me/5493764374722">3764 374722</a> · Te respondemos rápido.</p>
+</footer>
+<div class="ficha">
+  <strong>Dirección 2 · Etiqueta.</strong> Bricolage Grotesque para títulos y precios, Figtree para el resto. Cards con filete y una etiqueta pastel con precio y talles.
+  <ul>
+    <li><i style="background:#FFFFFF"></i>Blanco #FFFFFF (fondo)</li>
+    <li><i style="background:#F8EEEC"></i>Rosado pálido #F8EEEC</li>
+    <li><i style="background:#EECBD0"></i>Rosado pastel #EECBD0 (etiquetas)</li>
+    <li><i style="background:#A8869F"></i>Lila del logo #A8869F</li>
+    <li><i style="background:#16121A"></i>Negro #16121A</li>
+    <li><i style="background:#EDE7E3"></i>Fondo de foto #EDE7E3</li>
+  </ul>
+</div>
+</body>
+</html>

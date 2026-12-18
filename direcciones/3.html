@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirección 3 · Rombo · MeLuMe Showroom</title>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+  /* Dirección 3 — Rombo. El marco de rombos del logo como único motivo; lila de acento sobre un neutro tibio. */
+  :root { --palido:#F8EEEC; --pastel:#EECBD0; --lila:#A8869F; --lila-osc:#6E4F67; --negro:#16121A; --blanco:#FFFFFF; --tibio:#FBF8F6; --hueso:#EDE7E3; --gris:#5F575B;
+    --pad:clamp(1.25rem,4vw,4rem); --disp:"Chillax","Avenir Next",system-ui,sans-serif; --r:.75rem; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--tibio); color:var(--negro); font:400 1.0625rem/1.55 "Satoshi",system-ui,sans-serif; }
+  a { color:inherit; }
+  :focus-visible { outline:2px solid var(--lila-osc); outline-offset:3px; }
+  .rombo { display:inline-block; width:.5rem; height:.5rem; background:var(--lila); transform:rotate(45deg); flex:none; }
+
+  /* Menú: tabs con un rombo lila sobre la línea activa */
+  .menu { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.9rem var(--pad); }
+  .marca { display:flex; align-items:center; gap:.6rem; text-decoration:none; font:600 1.05rem var(--disp); letter-spacing:.03em; }
+  .marca svg { width:2.5rem; height:2.5rem; flex:none; }
+  .tabs { display:flex; gap:.25rem; list-style:none; margin:0; padding:0; }
+  .tabs a { position:relative; display:block; padding:.7rem 1rem .5rem; text-decoration:none; font:500 1.05rem var(--disp); border-radius:999px; }
+  .tabs a[aria-current]::before { content:""; position:absolute; top:.05rem; left:50%; width:.4rem; height:.4rem; margin-left:-.2rem; background:var(--lila); transform:rotate(45deg); }
+  .tabs a:hover { background:var(--palido); }
+  .pedido { display:inline-flex; align-items:center; gap:.5rem; min-height:2.75rem; padding:.5rem 1.1rem; border-radius:999px; background:var(--palido); text-decoration:none; font-weight:500; }
+
+  /* Hero: titular + 3 tiles grandes, una por línea */
+  .hero { padding:clamp(1.5rem,5vw,4.5rem) var(--pad) clamp(2.5rem,6vw,5rem); }
+  .intro { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); align-items:end; gap:1.25rem 3rem; margin-bottom:clamp(1.75rem,4vw,3rem); }
+  h1 { margin:0; font:600 clamp(2.5rem,5.6vw,5.5rem)/1 var(--disp); letter-spacing:-.02em; text-wrap:balance; }
+  .bajada { margin:0; max-width:40ch; font-size:clamp(1.0625rem,1.3vw,1.2rem); color:var(--gris); }
+  .bajada strong { color:var(--negro); font-weight:500; }
+  .tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.6rem,1.6vw,1.5rem); list-style:none; margin:0; padding:0; }
+  .tiles a { display:block; text-decoration:none; }
+  .tiles .foto { border-radius:var(--r); transition:transform .2s ease; }
+  .tiles a:hover .foto { transform:translateY(-3px); }
+  .tile-pie { display:flex; align-items:center; gap:.55rem; margin-top:.75rem; font:600 clamp(1.15rem,2.2vw,1.9rem)/1 var(--disp); }
+  .tiles small { display:block; margin-top:.3rem; font-size:.9rem; color:var(--gris); }
+  .tiles a[aria-current] .foto { outline:2px solid var(--lila); outline-offset:4px; }
+
+  /* Categorías: chips con rombo */
+  section { padding:clamp(2.5rem,6vw,5rem) var(--pad); }
+  h2 { margin:0 0 1.5rem; font:600 clamp(1.75rem,3.2vw,2.75rem)/1.05 var(--disp); letter-spacing:-.015em; }
+  .cats { display:flex; flex-wrap:wrap; gap:.6rem; list-style:none; margin:0; padding:0; }
+  .cats a { display:inline-flex; align-items:center; gap:.65rem; min-height:2.9rem; padding:.55rem 1.15rem; border-radius:999px; background:var(--blanco); border:1px solid var(--hueso); text-decoration:none; font-weight:500; }
+  .cats a:hover { border-color:var(--lila); }
+
+  /* Productos: foto 4:5 con radio chico, categoría con rombo, precio bold */
+  .grilla { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem clamp(.85rem,2vw,1.75rem); }
+  .foto { aspect-ratio:4/5; background:var(--hueso); display:grid; place-items:center; color:var(--gris); font-size:.85rem; text-align:center; padding:.5rem; }
+  .prod .foto { border-radius:var(--r); }
+  .cat { display:flex; align-items:center; gap:.5rem; margin:.85rem 0 .2rem; font-size:.85rem; color:var(--gris); }
+  .prod h3 { margin:0; font:600 clamp(1.1rem,1.5vw,1.3rem)/1.2 var(--disp); }
+  .ej { display:block; font-size:.8rem; color:var(--gris); }
+  .datos { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.25rem .75rem; margin:.45rem 0 .15rem; }
+  .precio { font-weight:700; font-size:1.15rem; }
+  .talles { font-size:.9rem; color:var(--gris); }
+  .nota { margin:0 0 .8rem; font-size:.9rem; color:var(--gris); }
+  .btn { width:100%; min-height:2.75rem; border:0; border-radius:999px; background:var(--negro); color:var(--blanco); font:500 .975rem "Satoshi",sans-serif; cursor:pointer; transition:transform .12s, background-color .15s; }
+  .btn:hover { background:var(--lila-osc); transform:translateY(-2px); }
+  .btn:active { transform:scale(.97); }
+
+  footer { margin:0 var(--pad); padding:clamp(2rem,5vw,3.5rem); border-radius:1.25rem; background:var(--palido); display:grid; gap:1.5rem 3rem; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); }
+  footer p { margin:0; }
+  footer b { display:flex; align-items:center; gap:.55rem; font:600 1.25rem var(--disp); margin-bottom:.35rem; }
+  .ficha { padding:2.5rem var(--pad) 3rem; font-size:.9rem; color:var(--gris); }
+  .ficha ul { display:flex; flex-wrap:wrap; gap:.75rem 1.5rem; list-style:none; margin:.75rem 0 0; padding:0; }
+  .ficha i { display:inline-block; width:.85rem; height:.85rem; transform:rotate(45deg); vertical-align:-.1rem; margin-right:.5rem; border:1px solid #0002; }
+
+  @media (min-width:900px) { .grilla { grid-template-columns:repeat(4,minmax(0,1fr)); } .tiles .foto { aspect-ratio:5/4; } }
+  @media (max-width:760px) {
+    .intro { grid-template-columns:1fr; }
+    .menu { flex-wrap:wrap; row-gap:.25rem; }
+    .menu nav { order:3; width:100%; }
+    .tabs { justify-content:space-between; }
+    .tabs li { flex:1; text-align:center; }
+    .marca span { display:none; }
+    .tiles small { font-size:.8rem; }
+  }
+  @media (prefers-reduced-motion:reduce) { .btn, .tiles .foto { transition:none; } .tiles a:hover .foto { transform:none; } }
+</style>
+</head>
+<body>
+<header class="menu">
+  <a class="marca" href="#" aria-label="MeLuMe Showroom, inicio">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 46 24 24 46 2 24Z" fill="none" stroke="#A8869F" stroke-width="1.5"/><path d="M24 7 41 24 24 41 7 24Z" fill="none" stroke="#A8869F" stroke-width=".8"/><text x="24" y="30.5" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#A8869F">M</text></svg>
+    <span>MELUME · SHOP</span>
+  </a>
+  <nav aria-label="Líneas"><ul class="tabs">
+    <li><a href="#" aria-current="page">Mujer</a></li><li><a href="#">Hombre</a></li><li><a href="#">Kids</a></li>
+  </ul></nav>
+  <a class="pedido" href="#">Pedido · 0</a>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="intro">
+      <h1>Un showroom, tres líneas, un solo pedido</h1>
+      <p class="bajada">Mujer y talles grandes, hombre y kids, en Posadas. Sumás lo que te gusta y nos lo mandás por WhatsApp. <strong>Envíos a domicilio en Posadas y Garupá, o retiro en el showroom.</strong></p>
+    </div>
+    <ul class="tiles" aria-label="Elegí una línea">
+      <li><a href="#" aria-current="page"><div class="foto" role="img" aria-label="Foto pendiente de la línea Mujer">[FOTO PENDIENTE]<br>Mujer · 4:5 (5:4 en desktop)</div>
+        <span class="tile-pie"><span class="rombo" aria-hidden="true"></span>Mujer</span><small>@melume.shop</small></a></li>
+      <li><a href="#"><div class="foto" role="img" aria-label="Foto pendiente de la línea Hombre">[FOTO PENDIENTE]<br>Hombre · 4:5</div>
+        <span class="tile-pie"><span class="rombo" aria-hidden="true"></span>Hombre</span><small>@melume_men</small></a></li>
+      <li><a href="#"><div class="foto" role="img" aria-label="Foto pendiente de la línea Kids">[FOTO PENDIENTE]<br>Kids · 4:5</div>
+        <span class="tile-pie"><span class="rombo" aria-hidden="true"></span>Kids</span><small>@bebitos.mv</small></a></li>
+    </ul>
+  </div>
+
+  <section aria-labelledby="t-cat">
+    <h2 id="t-cat">Buscá por categoría</h2>
+    <ul class="cats">
+      <li><a href="#"><span class="rombo" aria-hidden="true"></span>Vestidos y faldas</a></li>
+      <li><a href="#"><span class="rombo" aria-hidden="true"></span>Remeras y tops</a></li>
+      <li><a href="#"><span class="rombo" aria-hidden="true"></span>Talles grandes</a></li>
+      <li><a href="#"><span class="rombo" aria-hidden="true"></span>Camisas de hombre</a></li>
+      <li><a href="#"><span class="rombo" aria-hidden="true"></span>Jeans y pantalones</a></li>
+      <li><a href="#"><span class="rombo" aria-hidden="true"></span>Bebés</a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t-dest">
+    <h2 id="t-dest">Lo que más nos piden</h2>
+    <div class="grilla">
+      <article class="prod"><div class="foto" role="img" aria-label="Foto pendiente">[FOTO PENDIENTE]<br>4:5</div>
+        <p class="cat"><span class="rombo" aria-hidden="true"></span>Mujer · Vestidos</p>
+        <h3>Vestido midi de lino</h3><span class="ej">[PRODUCTO DE EJEMPLO]</span>
+        <p class="datos"><span class="precio">$32.900</span><span class="talles">S · M · L</span></p>
+        <p class="nota">Envío a Posadas y Garupá</p><button class="btn" type="button">Agregar al pedido</button></article>
+      <article class="prod"><div class="foto" role="img" aria-label="Foto pendiente">[FOTO PENDIENTE]<br>4:5</div>
+        <p class="cat"><span class="rombo" aria-hidden="true"></span>Mujer · Talles grandes</p>
+        <h3>Jean mom tiro alto</h3><span class="ej">[PRODUCTO DE EJEMPLO]</span>
+        <p class="datos"><span class="precio">$29.500</span><span class="talles">38 al 50</span></p>
+        <p class="nota">Envío a Posadas y Garupá</p><button class="btn" type="button">Agregar al pedido</button></article>
+      <article class="prod"><div class="foto" role="img" aria-label="Foto pendiente">[FOTO PENDIENTE]<br>4:5</div>
+        <p class="cat"><span class="rombo" aria-hidden="true"></span>Hombre · Camisas</p>
+        <h3>Camisa de lino</h3><span class="ej">[PRODUCTO DE EJEMPLO]</span>
+        <p class="datos"><span class="precio">$27.900</span><span class="talles">M · L · XL</span></p>
+        <p class="nota">Envío a Posadas y Garupá</p><button class="btn" type="button">Agregar al pedido</button></article>
+      <article class="prod"><div class="foto" role="img" aria-label="Foto pendiente">[FOTO PENDIENTE]<br>4:5</div>
+        <p class="cat"><span class="rombo" aria-hidden="true"></span>Kids · Bebés</p>
+        <h3>Conjunto de algodón para bebé</h3><span class="ej">[PRODUCTO DE EJEMPLO]</span>
+        <p class="datos"><span class="precio">$15.900</span><span class="talles">3 a 12 meses</span></p>
+        <p class="nota">Envío a Posadas y Garupá</p><button class="btn" type="button">Agregar al pedido</button></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b><span class="rombo" aria-hidden="true"></span>Showroom</b>Eva Perón y Tambor de Tacuarí, Posadas. <a href="https://maps.app.goo.gl/V5D1yMTnMqdu45Dk9">Ver en el mapa</a></p>
+  <p><b><span class="rombo" aria-hidden="true"></span>Horarios</b>Lunes a sábado de 8 a 20 hs<br>Domingo de 9 a 13 hs</p>
+  <p><b><span class="rombo" aria-hidden="true"></span>WhatsApp</b><a href="https://wa.me/5493764374722">3764 374722</a><br>Te respondemos rápido.</p>
+</footer>
+<div class="ficha">
+  <strong>Dirección 3 · Rombo.</strong> Chillax para títulos y Satoshi para el resto (Fontshare). El rombo del logo marca la línea activa, las categorías y los datos.
+  <ul>
+    <li><i style="background:#FBF8F6"></i>Neutro tibio #FBF8F6 (fondo)</li>
+    <li><i style="background:#F8EEEC"></i>Rosado pálido #F8EEEC</li>
+    <li><i style="background:#EECBD0"></i>Rosado pastel #EECBD0</li>
+    <li><i style="background:#A8869F"></i>Lila del logo #A8869F (acento)</li>
+    <li><i style="background:#6E4F67"></i>Lila oscuro #6E4F67 (hover/foco)</li>
+    <li><i style="background:#16121A"></i>Negro #16121A</li>
+  </ul>
+</div>
+</body>
+</html>

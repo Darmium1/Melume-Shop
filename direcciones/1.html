@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirección 1 · Papel de seda · MeLuMe Showroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  /* Dirección 1 — Papel de seda. Editorial y calmo: rosado pálido, serif fina, fotos a sangre. */
+  :root { --palido:#F8EEEC; --pastel:#EECBD0; --lila:#A8869F; --negro:#16121A; --blanco:#FFFFFF; --hueso:#EDE7E3; --gris:#5F575B; --foto:#EFE2DF;
+    --pad:clamp(1.25rem,4vw,4.5rem); --serif:"Instrument Serif",Georgia,serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--palido); color:var(--negro); font:400 1.0625rem/1.55 "Hanken Grotesk",system-ui,sans-serif; }
+  a { color:inherit; }
+  :focus-visible { outline:2px solid var(--negro); outline-offset:3px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+
+  /* Menú: marca a la izquierda, líneas al centro, pedido a la derecha */
+  .menu { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1rem; padding:1rem var(--pad); }
+  .marca { display:flex; align-items:center; gap:.6rem; text-decoration:none; font-weight:600; letter-spacing:.02em; }
+  .marca svg { width:2.5rem; height:2.5rem; flex:none; }
+  .lineas { display:flex; gap:clamp(1.25rem,3vw,2.75rem); list-style:none; margin:0; padding:0; }
+  .lineas a { text-decoration:none; padding:.4rem 0; border-bottom:1px solid transparent; }
+  .lineas a[aria-current] { border-color:var(--negro); }
+  .lineas a:hover { border-color:var(--lila); }
+  .pedido { justify-self:end; text-decoration:none; font-weight:500; }
+
+  /* Hero */
+  .hero { padding:clamp(2.5rem,8vw,7rem) var(--pad) clamp(3rem,7vw,6rem); display:grid; gap:clamp(2rem,5vw,4rem); }
+  h1 { margin:0; font:400 clamp(2.9rem,7.4vw,7.25rem)/.98 var(--serif); letter-spacing:-.01em; max-width:14ch; text-wrap:balance; }
+  .bajada { margin:0; max-width:44ch; font-size:clamp(1.0625rem,1.3vw,1.25rem); color:var(--gris); }
+  .elegir { display:grid; grid-template-columns:repeat(3,auto); justify-content:start; gap:clamp(1.5rem,5vw,5rem); margin:0; padding:0; list-style:none; }
+  .elegir a { display:block; text-decoration:none; }
+  .elegir b { display:block; font:400 clamp(2rem,4.6vw,4.25rem)/1 var(--serif); padding-bottom:.35rem; border-bottom:1px solid transparent; width:max-content; }
+  .elegir a[aria-current] b, .elegir a:hover b { border-color:var(--negro); }
+  .elegir small { display:block; margin-top:.5rem; font-size:.95rem; color:var(--gris); }
+  .envio { margin:0; font-size:1rem; }
+  .envio a { text-underline-offset:.2em; }
+
+  /* Categorías: índice en texto, como el sumario de una revista */
+  section { padding:clamp(3rem,7vw,6rem) var(--pad); }
+  h2 { margin:0 0 clamp(1.5rem,3vw,2.5rem); font:400 clamp(2rem,3.6vw,3.25rem)/1.05 var(--serif); }
+  .cats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.25rem 2rem; margin:0; padding:0; list-style:none; }
+  .cats a { display:flex; justify-content:space-between; align-items:baseline; padding:.85rem 0; text-decoration:none; font:400 clamp(1.35rem,2.2vw,2rem)/1.15 var(--serif); }
+  .cats a span { font:400 .95rem/1 "Hanken Grotesk",sans-serif; color:var(--gris); }
+  .cats a:hover { color:var(--gris); }
+
+  /* Productos: foto 4:5 a sangre, sin borde ni sombra; datos en una línea fina */
+  .grilla { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.25rem clamp(.85rem,2vw,2rem); }
+  .foto { aspect-ratio:4/5; background:var(--foto); display:grid; place-items:center; color:var(--gris); font-size:.85rem; text-align:center; padding:1rem; }
+  .prod h3 { margin:.9rem 0 .15rem; font:400 clamp(1.3rem,1.8vw,1.6rem)/1.15 var(--serif); }
+  .ej { display:block; font-size:.8rem; color:var(--gris); }
+  .datos { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem 1rem; margin:.35rem 0 .2rem; }
+  .precio { font-weight:600; }
+  .talles { color:var(--gris); font-size:.95rem; }
+  .nota { margin:0 0 .85rem; font-size:.9rem; color:var(--gris); }
+  .btn { display:inline-flex; align-items:center; min-height:2.75rem; padding:.55rem 1.15rem; border:1px solid var(--negro); border-radius:999px; background:none; color:var(--negro); font:500 .975rem "Hanken Grotesk",sans-serif; cursor:pointer; transition:background-color .15s, color .15s, transform .12s; }
+  .btn:hover { background:var(--negro); color:var(--palido); }
+  .btn:active { transform:scale(.97); }
+
+  footer { padding:clamp(3rem,6vw,5rem) var(--pad); background:var(--hueso); display:grid; gap:1.5rem 3rem; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); font-size:1rem; }
+  footer p { margin:0; }
+  footer b { display:block; font:400 1.5rem/1.2 var(--serif); margin-bottom:.35rem; }
+  .ficha { padding:2rem var(--pad) 3rem; background:var(--hueso); font-size:.9rem; color:var(--gris); border-top:1px solid #d8cfca; }
+  .ficha ul { display:flex; flex-wrap:wrap; gap:.75rem 1.5rem; list-style:none; margin:.75rem 0 0; padding:0; }
+  .ficha i { display:inline-block; width:1rem; height:1rem; border-radius:50%; vertical-align:-.15rem; margin-right:.4rem; border:1px solid #0002; }
+
+  @media (min-width:900px) { .grilla { grid-template-columns:repeat(4,minmax(0,1fr)); } .cats { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (max-width:720px) {
+    .menu { grid-template-columns:1fr auto; }
+    .menu nav { grid-column:1 / -1; grid-row:2; }
+    .lineas { justify-content:center; border-top:1px solid #e3d6d3; padding-top:.5rem; }
+    .cats { grid-template-columns:1fr; }
+    .marca span { display:none; }
+    .elegir { gap:1.25rem; }
+  }
+  @media (prefers-reduced-motion:reduce) { .btn { transition:none; } }
+</style>
+</head>
+<body>
+<header class="menu">
+  <a class="marca" href="#" aria-label="MeLuMe Showroom, inicio">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><title>Marca provisoria</title><path d="M24 2 46 24 24 46 2 24Z" fill="none" stroke="#A8869F" stroke-width="1.5"/><path d="M24 7 41 24 24 41 7 24Z" fill="none" stroke="#A8869F" stroke-width=".8"/><text x="24" y="30.5" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#A8869F">M</text></svg>
+    <span>MELUME · SHOP</span>
+  </a>
+  <nav aria-label="Líneas"><ul class="lineas">
+    <li><a href="#" aria-current="page">Mujer</a></li><li><a href="#">Hombre</a></li><li><a href="#">Kids</a></li>
+  </ul></nav>
+  <a class="pedido" href="#">Pedido (0)</a>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Ropa linda y a buen precio, para toda la casa</h1>
+    <p class="bajada">Mujer y talles grandes, hombre y kids en un mismo showroom de Posadas. Elegís acá y nos mandás el pedido por WhatsApp.</p>
+    <ul class="elegir" aria-label="Elegí una línea">
+      <li><a href="#" aria-current="page"><b>Mujer</b><small>@melume.shop</small></a></li>
+      <li><a href="#"><b>Hombre</b><small>@melume_men</small></a></li>
+      <li><a href="#"><b>Kids</b><small>@bebitos.mv</small></a></li>
+    </ul>
+    <p class="envio">Envíos a domicilio en Posadas y Garupá, o retirás en el showroom. <a href="#">Cómo son los envíos</a></p>
+  </div>
+
+  <section aria-labelledby="t-cat">
+    <h2 id="t-cat">Qué estás buscando</h2>
+    <ul class="cats">
+      <li><a href="#">Vestidos y faldas <span>Mujer</span></a></li>
+      <li><a href="#">Remeras y tops <span>Mujer</span></a></li>
+      <li><a href="#">Talles grandes <span>Mujer</span></a></li>
+      <li><a href="#">Camisas <span>Hombre</span></a></li>
+      <li><a href="#">Jeans y pantalones <span>Todas</span></a></li>
+      <li><a href="#">Bebés <span>Kids</span></a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t-dest">
+    <h2 id="t-dest">Lo nuevo en el showroom</h2>
+    <div class="grilla">
+      <article class="prod"><div class="foto" role="img" aria-label="Foto pendiente">[FOTO PENDIENTE]<br>4:5</div>
+        <h3>Vestido midi de lino</h3><span class="ej">[PRODUCTO DE EJEMPLO]</span>
+        <p class="datos"><span class="precio">$32.900</span><span class="talles">S · M · L</span></p>
+        <p class="nota">Envío a Posadas y Garupá</p><button class="btn" type="button">Agregar al pedido</button></article>
+      <article class="prod"><div class="foto" role="img" aria-label="Foto pendiente">[FOTO PENDIENTE]<br>4:5</div>
+        <h3>Jean mom tiro alto</h3><span class="ej">[PRODUCTO DE EJEMPLO]</span>
+        <p class="datos"><span class="precio">$29.500</span><span class="talles">38 al 50</span></p>
+        <p class="nota">Envío a Posadas y Garupá</p><button class="btn" type="button">Agregar al pedido</button></article>
+      <article class="prod"><div class="foto" role="img" aria-label="Foto pendiente">[FOTO PENDIENTE]<br>4:5</div>
+        <h3>Camisa de lino</h3><span class="ej">[PRODUCTO DE EJEMPLO]</span>
+        <p class="datos"><span class="precio">$27.900</span><span class="talles">M · L · XL</span></p>
+        <p class="nota">Envío a Posadas y Garupá</p><button class="btn" type="button">Agregar al pedido</button></article>
+      <article class="prod"><div class="foto" role="img" aria-label="Foto pendiente">[FOTO PENDIENTE]<br>4:5</div>
+        <h3>Conjunto de algodón para bebé</h3><span class="ej">[PRODUCTO DE EJEMPLO]</span>
+        <p class="datos"><span class="precio">$15.900</span><span class="talles">3 a 12 meses</span></p>
+        <p class="nota">Envío a Posadas y Garupá</p><button class="btn" type="button">Agregar al pedido</button></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>Vení al showroom</b>Eva Perón y Tambor de Tacuarí, Posadas. <a href="https://maps.app.goo.gl/V5D1yMTnMqdu45Dk9">Ver en el mapa</a></p>
+  <p><b>Horarios</b>Lunes a sábado de 8 a 20 hs<br>Domingo de 9 a 13 hs</p>
+  <p><b>Escribinos</b><a href="https://wa.me/5493764374722">WhatsApp 3764 374722</a><br>Te respondemos rápido.</p>
+</footer>
+<div class="ficha">
+  <strong>Dirección 1 · Papel de seda.</strong> Instrument Serif para títulos y Hanken Grotesk para el resto. Cards sin borde: la foto manda.
+  <ul>
+    <li><i style="background:#F8EEEC"></i>Rosado pálido #F8EEEC (fondo)</li>
+    <li><i style="background:#EECBD0"></i>Rosado pastel #EECBD0</li>
+    <li><i style="background:#A8869F"></i>Lila del logo #A8869F</li>
+    <li><i style="background:#16121A"></i>Negro #16121A</li>
+    <li><i style="background:#EFE2DF"></i>Fondo de foto #EFE2DF</li>
+    <li><i style="background:#EDE7E3"></i>Hueso #EDE7E3</li>
+    <li><i style="background:#5F575B"></i>Gris #5F575B</li>
+  </ul>
+</div>
+</body>
+</html>
