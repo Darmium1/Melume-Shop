@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
 import Icono from '../../components/Icono.astro';
-import { LINEAS, getSite, waLink } from '../../lib/content';
+import { getImage } from 'astro:assets';
+import { LINEAS, asset, getSite, waLink } from '../../lib/content';
 import { pesos } from '../../lib/pedido';
 
 export async function getStaticPaths() {
@@ -13,9 +14,33 @@ const { p } = Astro.props;
 const { tienda } = await getSite();
 const linea = LINEAS.find((l) => l.slug === p.linea)!;
 const fotos = p.fotos.length ? p.fotos : [null];
+const url = new URL(`/producto/${p.slug}`, Astro.site);
+const fotosLd = (await Promise.all(p.fotos.map((f) => asset(f)).filter((x) => !!x).map((img) => getImage({ src: img!, width: 1080, format: 'jpg' })))).map((i) => new URL(i.src, Astro.site).href);
+// shortcut: sin fotos reales no hay imagen en el schema (no se inventa); Google pide image para el rich result, así que aparece cuando la dueña sube fotos.
+const productoLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: p.nombre,
+  description: p.descripcion || `${p.nombre}. ${linea.bajada} en MeLuMe Showroom, Posadas.`,
+  url,
+  ...(fotosLd.length && { image: fotosLd }),
+  ...(p.categoriaNombre && { category: p.categoriaNombre }),
+  brand: { '@type': 'Brand', name: 'MeLuMe' },
+  ...(p.colores.length && { color: p.colores.join(', ') }),
+  ...(p.talles.length && { size: p.talles }),
+  offers: {
+    '@type': 'Offer',
+    url,
+    price: p.precio,
+    priceCurrency: 'ARS',
+    availability: p.disponible ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    seller: { '@type': 'ClothingStore', name: 'MeLuMe Showroom' },
+  },
+};
 const opcion = 'flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md filete bg-blanco px-3 font-medium has-checked:bg-negro has-checked:text-blanco has-focus-visible:outline-2 has-focus-visible:outline-offset-2';
 ---
-<Base title={`${p.nombre} · MeLuMe Showroom`} description={`${p.nombre}: ${pesos(p.precio)}. ${linea.bajada} en MeLuMe Showroom, Posadas. Pedido por WhatsApp, envíos a Posadas y Garupá.`}>
+<Base ld={productoLd} image={fotosLd[0]} title={`${p.nombre} · MeLuMe Showroom`} description={`${p.nombre}: ${pesos(p.precio)}. ${linea.bajada} en MeLuMe Showroom, Posadas. Pedido por WhatsApp, envíos a Posadas y Garupá.`}>
   <div class="contenedor grid gap-8 pt-6 pb-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14 lg:pt-10">
     <nav aria-label="Ubicación" class="-my-3 text-sm text-gris lg:col-span-2">
       <a href={`/${linea.slug}`} class="link inline-flex min-h-11 items-center">{linea.nombre}</a>
@@ -24,7 +49,7 @@ const opcion = 'flex min-h-12 min-w-12 cursor-pointer items-center justify-cente
 
     <div class="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0" aria-label="Fotos">
       {fotos.map((f, i) => (
-        <div class:list={['w-[85%] flex-none snap-center overflow-hidden rounded-md filete sm:w-auto', fotos.length === 1 && 'w-full sm:col-span-2 lg:max-w-xl']}>
+        <div class:list={['w-[85%] flex-none snap-center overflow-hidden rounded-md filete sm:w-auto', fotos.length === 1 && 'w-full sm:col-span-2']}>
           <Foto src={f} alt={`${p.nombre}${fotos.length > 1 ? `, foto ${i + 1}` : ''}`} eager={i === 0} sizes="(min-width: 61.25rem) 50vw, 85vw" />
         </div>
       ))}
@@ -56,7 +81,7 @@ const opcion = 'flex min-h-12 min-w-12 cursor-pointer items-center justify-cente
         <>
           <div class="flex flex-wrap items-end gap-3">
             <label class="flex flex-col gap-1 font-semibold">Cantidad
-              <input type="number" name="cantidad" value="1" min="1" max="20" inputmode="numeric" class="min-h-12 w-24 rounded-md filete px-3 font-normal" />
+              <input type="number" name="cantidad" value="1" min="1" max="20" inputmode="numeric" class="min-h-12 w-24 rounded-md filete bg-blanco px-3 font-normal" />
             </label>
             <button type="submit" class="btn-negro flex-1 text-lg" data-cta><Icono nombre="bolsa" />Agregar al pedido</button>
           </div>

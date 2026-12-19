@@ -23,6 +23,13 @@
   /* Anchor jumps land below the sticky header. */
   html { scroll-behavior: smooth; scroll-padding-top: calc(var(--cabecera) + env(safe-area-inset-top) + 1rem); -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
   a, button, summary, label, select { touch-action: manipulation; }
+  /* iOS zooms into any field under 16px: never let a label's text-sm shrink one. */
+  input, select, textarea { font-size: max(1rem, 1em); }
+  /* Press feedback for every button; CTAs get theirs from GSAP (motion.ts), so they're left out to avoid a double scale. */
+  @media (prefers-reduced-motion: no-preference) {
+    button:not([data-cta]), .btn:not([data-cta]) { transition: background-color 150ms ease, color 150ms ease, scale 120ms var(--ease-out-fuerte); }
+    button:not([data-cta]):active, .btn:not([data-cta]):active { scale: 0.97; }
+  }
   body { @apply bg-blanco text-negro font-sans antialiased; font-size: 1.0625rem; line-height: 1.5; }
   :focus-visible { outline: 2px solid var(--color-negro); outline-offset: 3px; }
   ::selection { background: var(--color-pastel); color: var(--color-negro); }
@@ -47,12 +54,12 @@
   @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 py-3 font-semibold no-underline;
   user-select: none;
   -webkit-user-select: none;
-  transition: background-color 150ms ease, color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease, scale 120ms var(--ease-out-fuerte);
   & svg { width: 1.25em; height: 1.25em; flex: none; }
 }
-@utility btn-negro { @apply btn bg-negro text-blanco; &:hover { background: #3a3340; } }
-@utility btn-borde { @apply btn filete bg-blanco text-negro; &:hover { background: var(--color-palido); } }
-@utility link { @apply underline decoration-1 underline-offset-[0.2em]; &:hover { text-decoration-thickness: 2px; } }
+@utility btn-negro { @apply btn bg-negro text-blanco; @media (hover: hover) { &:hover { background: #3a3340; } } }
+@utility btn-borde { @apply btn filete bg-blanco text-negro; @media (hover: hover) { &:hover { background: var(--color-palido); } } }
+@utility link { @apply underline decoration-1 underline-offset-[0.2em]; @media (hover: hover) { &:hover { text-decoration-thickness: 2px; } } }
 /* Pastel price tag: the "etiqueta" motif. */
 @utility etiqueta { @apply rounded-[0.35rem] bg-pastel px-3 py-2; }
 @utility precio { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; line-height: 1; }
@@ -62,7 +69,7 @@
 
 /* Side panels (menu and order): native <dialog> sliding in from the right. Page stays put while one is open. */
 html:has(.panel[open]) { overflow: hidden; }
-.panel { margin-right: 0; }
+.panel { margin-right: 0; overscroll-behavior: contain; }
 @media (prefers-reduced-motion: no-preference) {
   .panel, .panel::backdrop { transition: translate 260ms var(--ease-drawer), opacity 260ms var(--ease-drawer), overlay 260ms allow-discrete, display 260ms allow-discrete; }
   .panel:not([open]) { translate: 100% 0; }
@@ -74,3 +81,7 @@ html:has(.panel[open]) { overflow: hidden; }
   .panel:not([open]) { opacity: 0; }
   @starting-style { .panel[open] { opacity: 0; } }
 }
+
+/* Missing choice in the product form: the hint sits right at the group, not only in the status line under the button. */
+fieldset[aria-invalid="true"] > legend::after { content: " · elegí uno"; font-weight: 500; color: var(--color-gris); }
+fieldset[aria-invalid="true"] label:not(:has(:checked)) { background: var(--color-palido); }

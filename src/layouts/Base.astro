@@ -10,8 +10,9 @@ import { getSite } from '../lib/content';
 // Same file the @fontsource CSS references, so Vite emits one hashed asset and the preload hits it.
 import display from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; image?: string; ld?: object }
+const { title, description, image, ld } = Astro.props;
+const og = new URL(image ?? '/og.png', Astro.site);
 const { aviso, tienda, instagram } = await getSite();
 const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
 const dias: Record<string, string[]> = {
@@ -23,6 +24,8 @@ const tiendaLd = {
   '@type': 'ClothingStore',
   name: 'MeLuMe Showroom',
   url: new URL('/', Astro.site),
+  image: new URL('/og.png', Astro.site),
+  paymentAccepted: tienda.pagos?.join(', '),
   telephone: `+${tienda.whatsapp}`,
   address: { '@type': 'PostalAddress', streetAddress: tienda.direccion.split(',')[0], addressLocality: 'Posadas', addressRegion: 'Misiones', addressCountry: 'AR' },
   // shortcut: solo traduce "Lunes a sábado" y "Domingo"; otros textos de días quedan fuera del schema.
@@ -45,11 +48,16 @@ const tiendaLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:locale" content="es_AR" />
+    <meta property="og:image" content={og} />
+    {!image && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+    <meta property="og:image:alt" content="MeLuMe Showroom, ropa de mujer, hombre y kids en Posadas" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={url} />
     <link rel="sitemap" href="/sitemap.xml" />
     <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify(tiendaLd)} />
+    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
     <!-- Hide animated elements before first paint only when motion is allowed (see global.css). -->
     <script is:inline>{ const h = document.documentElement; h.classList.add('js'); if (matchMedia('(prefers-reduced-motion: no-preference)').matches) h.classList.add('motion'); }</script>
   </head>

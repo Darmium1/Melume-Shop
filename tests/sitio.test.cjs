@@ -138,113 +138,139 @@ test('contenido: horarios con "hs", envíos visibles en home, producto y pedido'
   await ctx.close();
 });
 
-test('catálogo: filtros en la URL, compartibles y al recargar', async () => {
-  const { ctx, page } = await abrir('/catalogo', 1440);
-  const visibles = () => page.locator('[data-producto]:visible h3').allInnerTexts();
-  assert.equal((await visibles()).length, 6);
-  await page.getByText('Hombre', { exact: true }).last().click();
-  await page.waitForFunction(() => location.search === '?linea=hombre');
-  assert.deepEqual((await visibles()).sort(), ['Bermuda de gabardina', 'Camisa de lino']);
-  await page.locator('select[name=talle]').selectOption('XL');
-  assert.equal(new URL(page.url()).search, '?linea=hombre&talle=XL');
-  assert.deepEqual(await visibles(), ['Camisa de lino']);
-  assert.equal((await page.locator('[data-resultado]').textContent()).trim(), '1 producto');
-  await page.reload({ waitUntil: 'networkidle' });
-  assert.deepEqual(await visibles(), ['Camisa de lino'], 'el filtro sobrevive la recarga');
-  await page.goto(BASE + '/catalogo?categoria=bebes', { waitUntil: 'networkidle' });
-  assert.deepEqual(await visibles(), ['Conjunto de algodón para bebé'], 'link compartido');
-  await page.goto(BASE + '/catalogo?linea=kids&talle=XXL', { waitUntil: 'networkidle' });
-  assert.ok(await page.locator('[data-sin-resultados]').isVisible(), 'estado vacío');
-  await page.getByRole('button', { name: 'Borrar filtros' }).click();
-  await page.waitForFunction(() => location.search === '');
-  assert.equal((await visibles()).length, 6);
-  await ctx.close();
-});
+for (const ancho of ANCHOS) {
+  test(`${ancho}px · catálogo: filtros en la URL, compartibles y al recargar`, async () => {
+    const { ctx, page } = await abrir('/catalogo', ancho);
+    const visibles = () => page.locator('[data-producto]:visible h3').allInnerTexts();
+    assert.equal((await visibles()).length, 6);
+    await page.getByText('Hombre', { exact: true }).last().click();
+    await page.waitForFunction(() => location.search === '?linea=hombre');
+    assert.deepEqual((await visibles()).sort(), ['Bermuda de gabardina', 'Camisa de lino']);
+    await page.locator('select[name=talle]').selectOption('XL');
+    assert.equal(new URL(page.url()).search, '?linea=hombre&talle=XL');
+    assert.deepEqual(await visibles(), ['Camisa de lino']);
+    assert.equal((await page.locator('[data-resultado]').textContent()).trim(), '1 producto');
+    await page.reload({ waitUntil: 'networkidle' });
+    assert.deepEqual(await visibles(), ['Camisa de lino'], 'el filtro sobrevive la recarga');
+    await page.goto(BASE + '/catalogo?categoria=bebes', { waitUntil: 'networkidle' });
+    assert.deepEqual(await visibles(), ['Conjunto de algodón para bebé'], 'link compartido');
+    await page.goto(BASE + '/catalogo?linea=kids&talle=XXL', { waitUntil: 'networkidle' });
+    assert.ok(await page.locator('[data-sin-resultados]').isVisible(), 'estado vacío');
+    await page.getByRole('button', { name: 'Borrar filtros' }).click();
+    await page.waitForFunction(() => location.search === '');
+    assert.equal((await visibles()).length, 6);
+    await ctx.close();
+  });
 
-test('pedido: agregar → recarga → enviar arma el mensaje correcto (envío y retiro)', async () => {
-  const { ctx, page } = await abrir('/producto/vestido-midi-de-lino', 390);
-  let destino = null;
-  await ctx.route('https://wa.me/**', (r) => { destino = r.request().url(); r.fulfill({ status: 200, body: 'ok' }); });
-  const agregar = page.getByRole('button', { name: 'Agregar al pedido' });
+  test(`${ancho}px · pedido: agregar, cantidades, quitar, recarga y mensaje exacto (envío y retiro)`, async () => {
+    const { ctx, page } = await abrir('/producto/vestido-midi-de-lino', ancho);
+    let destino = null;
+    await ctx.route('https://wa.me/**', (r) => { destino = r.request().url(); r.fulfill({ status: 200, body: 'ok' }); });
+    const agregar = page.getByRole('button', { name: 'Agregar al pedido' });
 
-  await agregar.click();
-  assert.equal(await page.locator('[data-agregar-estado]').textContent(), 'Elegí un talle.', 'pide talle');
-  await page.getByText('M', { exact: true }).click();
-  await agregar.click();
-  assert.equal(await page.locator('[data-agregar-estado]').textContent(), 'Elegí un color.', 'pide color');
-  await page.getByText('Negro', { exact: true }).click();
-  await page.getByLabel('Cantidad').fill('2');
-  await agregar.click();
-  assert.equal(await page.locator('[data-contador]').textContent(), '2');
+    await agregar.click();
+    assert.equal(await page.locator('[data-agregar-estado]').textContent(), 'Elegí un talle.', 'pide talle');
+    await page.getByText('M', { exact: true }).click();
+    await agregar.click();
+    assert.equal(await page.locator('[data-agregar-estado]').textContent(), 'Elegí un color.', 'pide color');
+    await page.getByText('Negro', { exact: true }).click();
+    await page.getByLabel('Cantidad', { exact: true }).fill('2');
+    await agregar.click();
+    assert.equal(await page.locator('[data-contador]').textContent(), '2');
 
-  await page.goto(BASE + '/producto/remera-estampada-kids', { waitUntil: 'networkidle' });
-  assert.equal(await page.locator('[data-contador]').textContent(), '2', 'el pedido sigue al cambiar de página');
-  await page.getByText('8', { exact: true }).click();
-  await page.getByText('Celeste', { exact: true }).click();
-  await agregar.click();
-  await page.reload({ waitUntil: 'networkidle' });
-  assert.equal(await page.locator('[data-contador]').textContent(), '3', 'localStorage mantiene el pedido');
+    await page.goto(BASE + '/producto/remera-estampada-kids', { waitUntil: 'networkidle' });
+    assert.equal(await page.locator('[data-contador]').textContent(), '2', 'el pedido sigue al cambiar de página');
+    await page.getByText('8', { exact: true }).click();
+    await page.getByText('Celeste', { exact: true }).click();
+    await agregar.click();
+    await page.reload({ waitUntil: 'networkidle' });
+    assert.equal(await page.locator('[data-contador]').textContent(), '3', 'localStorage mantiene el pedido');
 
-  const abrirPedido = page.locator('[data-pedido-abrir]');
-  await abrirPedido.click();
-  const panel = page.locator('#pedido');
-  assert.ok(await panel.isVisible());
-  assert.equal(await panel.locator('[data-subtotal]').textContent(), '$75.700');
-  await panel.getByRole('button', { name: 'Uno más de Remera estampada kids' }).click();
-  assert.equal(await panel.locator('[data-subtotal]').textContent(), '$85.600');
-  await panel.getByRole('button', { name: 'Uno menos de Remera estampada kids' }).click();
+    const abrirPedido = page.locator('[data-pedido-abrir]');
+    await abrirPedido.click();
+    const panel = page.locator('#pedido');
+    assert.ok(await panel.isVisible());
+    assert.equal(await panel.locator('[data-subtotal]').textContent(), '$75.700');
+    await panel.getByRole('button', { name: 'Uno más de Remera estampada kids' }).click();
+    assert.equal(await panel.locator('[data-subtotal]').textContent(), '$85.600');
+    await panel.getByRole('button', { name: 'Uno menos de Remera estampada kids' }).click();
+    assert.equal(await panel.locator('[data-subtotal]').textContent(), '$75.700');
+    assert.equal(await page.locator('[data-contador]').textContent(), '3', 'el contador sigue a las cantidades');
 
-  const enviar = panel.getByRole('button', { name: 'Enviar pedido por WhatsApp' });
-  await enviar.click();
-  assert.equal(destino, null);
-  assert.equal(await panel.locator('[data-pedido-error]').textContent(), 'Elegí si querés envío o retiro.');
-  await panel.getByLabel('Envío a domicilio (Posadas y Garupá)').check();
-  await enviar.click();
-  assert.equal(await panel.locator('[data-pedido-error]').textContent(), 'Elegí la zona del envío.');
-  await panel.locator('select[name=zona]').selectOption('Garupá');
-  await panel.getByLabel('Barrio o dirección').fill('Barrio Fátima');
-  await panel.getByLabel('Mercado Pago').check();
-  await enviar.click();
-  assert.equal(await panel.locator('[data-pedido-error]').textContent(), 'Escribí tu nombre.');
-  await panel.getByLabel('Tu nombre').fill('Ana Pérez');
-  await enviar.click();
-  await page.waitForURL(/wa\.me/, { timeout: 3000 }).catch(() => {});
-  assert.ok(destino, 'navega a WhatsApp');
-  assert.equal(waNumero(destino), WA);
-  assert.equal(new URL(destino).searchParams.get('text'), [
-    '¡Hola! Quiero hacer este pedido:',
-    '• 2 × Vestido midi de lino · Talle M · Color Negro · $65.800',
-    '• 1 × Remera estampada kids · Talle 8 · Color Celeste · $9.900',
-    'Subtotal: $75.700',
-    'Entrega: Envío a domicilio · Garupá · Barrio Fátima',
-    'Pago: Mercado Pago',
-    'Nombre: Ana Pérez',
-    '¿Me confirman stock y costo del envío?',
-  ].join('\n'));
+    // Quitar una línea y volver a agregarla desde la ficha.
+    await panel.getByRole('button', { name: 'Quitar Remera estampada kids del pedido' }).click();
+    assert.equal(await panel.locator('[data-pedido-items] li').count(), 1);
+    assert.equal(await panel.locator('[data-subtotal]').textContent(), '$65.800');
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('melume-pedido')).length), 1, 'quitar persiste');
+    await page.keyboard.press('Escape');
+    await page.getByText('8', { exact: true }).click();
+    await page.getByText('Celeste', { exact: true }).click();
+    await page.getByLabel('Cantidad', { exact: true }).fill('1');
+    await agregar.click();
+    await abrirPedido.click();
+    assert.equal(await panel.locator('[data-subtotal]').textContent(), '$75.700');
 
-  // Retiro: sin zona ni barrio.
-  destino = null;
-  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
-  await page.locator('[data-pedido-abrir]').click();
-  await panel.getByLabel('Retiro en el showroom').check();
-  await panel.getByLabel('Efectivo').check();
-  await panel.getByLabel('Tu nombre').fill('Ana');
-  await panel.getByRole('button', { name: 'Enviar pedido por WhatsApp' }).click();
-  await page.waitForURL(/wa\.me/, { timeout: 3000 }).catch(() => {});
-  const msg = new URL(destino).searchParams.get('text');
-  assert.match(msg, /Entrega: Retiro en el showroom\nPago: Efectivo\nNombre: Ana\n¿Me confirman stock\?$/);
+    // Tope de 20 unidades por línea.
+    const mas = panel.getByRole('button', { name: 'Uno más de Vestido midi de lino' });
+    for (let i = 0; i < 18; i++) await mas.click();
+    assert.ok(await mas.isDisabled(), 'no pasa de 20');
+    assert.equal(await panel.locator('[data-pedido-items] li').first().locator('[data-cantidad]').textContent(), '20');
+    const menos = panel.getByRole('button', { name: 'Uno menos de Vestido midi de lino' });
+    for (let i = 0; i < 18; i++) await menos.click();
+    assert.equal(await panel.locator('[data-subtotal]').textContent(), '$75.700');
 
-  // Quitar todo deja el pedido vacío.
-  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
-  await page.locator('[data-pedido-abrir]').click();
-  await panel.getByRole('button', { name: 'Vaciar pedido' }).click();
-  assert.equal(await page.locator('[data-contador]').textContent(), '0');
-  assert.ok(await panel.locator('[data-pedido-vacio]').isVisible());
-  await page.keyboard.press('Escape');
-  await page.waitForFunction(() => document.querySelector('[data-pedido-abrir]').getAttribute('aria-expanded') === 'false');
-  await ctx.close();
-});
+    const enviar = panel.getByRole('button', { name: 'Enviar pedido por WhatsApp' });
+    await enviar.click();
+    assert.equal(destino, null);
+    assert.equal(await panel.locator('[data-pedido-error]').textContent(), 'Elegí si querés envío o retiro.');
+    await panel.getByLabel('Envío a domicilio (Posadas y Garupá)').check();
+    await enviar.click();
+    assert.equal(await panel.locator('[data-pedido-error]').textContent(), 'Elegí la zona del envío.');
+    await panel.locator('select[name=zona]').selectOption('Garupá');
+    await panel.getByLabel('Barrio o dirección').fill('Barrio Fátima');
+    await panel.getByLabel('Mercado Pago').check();
+    await enviar.click();
+    assert.equal(await panel.locator('[data-pedido-error]').textContent(), 'Escribí tu nombre.');
+    await panel.getByLabel('Tu nombre').fill('Ana Pérez');
+    await enviar.click();
+    await page.waitForURL(/wa\.me/, { timeout: 3000 }).catch(() => {});
+    assert.ok(destino, 'navega a WhatsApp');
+    assert.equal(waNumero(destino), WA);
+    assert.equal(new URL(destino).searchParams.get('text'), [
+      '¡Hola! Quiero hacer este pedido:',
+      '• 2 × Vestido midi de lino · Talle M · Color Negro · $65.800',
+      '• 1 × Remera estampada kids · Talle 8 · Color Celeste · $9.900',
+      'Subtotal: $75.700',
+      'Entrega: Envío a domicilio · Garupá · Barrio Fátima',
+      'Pago: Mercado Pago',
+      'Nombre: Ana Pérez',
+      '¿Me confirman stock y costo del envío?',
+    ].join('\n'));
 
+    // Retiro: sin zona ni barrio.
+    destino = null;
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+    await page.locator('[data-pedido-abrir]').click();
+    await panel.getByLabel('Retiro en el showroom').check();
+    await panel.getByLabel('Efectivo').check();
+    await panel.getByLabel('Tu nombre').fill('Ana');
+    await panel.getByRole('button', { name: 'Enviar pedido por WhatsApp' }).click();
+    await page.waitForURL(/wa\.me/, { timeout: 3000 }).catch(() => {});
+    const msg = new URL(destino).searchParams.get('text');
+    assert.match(msg, /Entrega: Retiro en el showroom\nPago: Efectivo\nNombre: Ana\n¿Me confirman stock\?$/);
+
+    // Quitar todo deja el pedido vacío.
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+    await page.locator('[data-pedido-abrir]').click();
+    await panel.getByRole('button', { name: 'Vaciar pedido' }).click();
+    assert.equal(await page.locator('[data-contador]').textContent(), '0');
+    assert.ok(await panel.locator('[data-pedido-vacio]').isVisible());
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => document.querySelector('[data-pedido-abrir]').getAttribute('aria-expanded') === 'false');
+    await ctx.close();
+  });
+
+}
 test('reduced-motion muestra todo; con motion todo termina visible', async () => {
   const r = await abrir('/', 1440, { motion: 'reduce' });
   const ocultos = await r.page.$$eval('[data-reveal], [data-hero-item]', (els) => els.filter((e) => getComputedStyle(e).visibility === 'hidden' || getComputedStyle(e).opacity !== '1').length);
@@ -257,4 +283,115 @@ test('reduced-motion muestra todo; con motion todo termina visible', async () =>
   assert.equal(pendientes, 0, 'todos los reveals terminan visibles');
   assert.deepEqual(m.errores, []);
   await m.ctx.close();
+});
+
+const cruzan = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+
+for (const ancho of ANCHOS) {
+  test(`${ancho}px · header, pedido, WhatsApp flotante y volver arriba no se tapan`, async () => {
+    for (const ruta of ['/', '/catalogo', '/producto/vestido-midi-de-lino']) {
+      const { ctx, page } = await abrir(ruta, ancho);
+      const caja = (sel) => page.locator(sel).first().boundingBox();
+      await page.evaluate(() => scrollTo(0, innerHeight * 1.5));
+      await page.waitForTimeout(300);
+      const [header, wa, arriba, pedido] = await Promise.all(['header', '[data-wa-flotante]', '[data-arriba]', '[data-pedido-abrir]'].map(caja));
+      assert.ok(!cruzan(wa, arriba), `WhatsApp y volver arriba se cruzan en ${ruta}`);
+      for (const [n, b] of [['WhatsApp', wa], ['volver arriba', arriba]]) assert.ok(!cruzan(header, b), `header tapa ${n} en ${ruta}`);
+      const vh = page.viewportSize().height;
+      assert.ok(wa.y + wa.height <= vh && arriba.y >= header.y + header.height, `flotantes dentro de pantalla en ${ruta}`);
+      // El botón Pedido del header queda arriba de todo y se puede tocar.
+      assert.equal(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('[data-pedido-abrir]'), [pedido.x + pedido.width / 2, pedido.y + pedido.height / 2]), true, `Pedido tapado en ${ruta}`);
+
+      // Al final de la página, el último texto del pie no queda debajo de los flotantes.
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(300);
+      const textoPie = await page.locator('footer p').last().boundingBox();
+      const [wa2, arriba2] = await Promise.all(['[data-wa-flotante]', '[data-arriba]'].map(caja));
+      assert.ok(!cruzan(textoPie, wa2) && !cruzan(textoPie, arriba2), `flotantes tapan el pie en ${ruta}`);
+
+      // Con el pedido abierto, el panel queda encima y su botón de envío se puede tocar.
+      if (ruta === '/producto/vestido-midi-de-lino') {
+        await page.evaluate(() => scrollTo(0, 0));
+        await page.getByText('M', { exact: true }).click();
+        await page.getByText('Negro', { exact: true }).click();
+        await page.getByRole('button', { name: 'Agregar al pedido' }).click();
+      }
+      await page.locator('[data-pedido-abrir]').click();
+      await page.waitForTimeout(350);
+      const panel = page.locator('#pedido');
+      for (const sel of ['[data-wa-flotante]', '[data-arriba]', 'header > div']) {
+        const b = await caja(sel);
+        if (!b || !(await page.locator(sel).first().isVisible())) continue;
+        // The modal's backdrop belongs to the dialog, so anything under panel or backdrop hits #pedido.
+        const tapado = await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('#pedido'), [b.x + b.width / 2, b.y + b.height / 2]);
+        assert.ok(tapado, `${sel} queda por encima del pedido en ${ruta}`);
+      }
+      const cerrar = await panel.getByRole('button', { name: 'Cerrar pedido' }).boundingBox();
+      assert.ok(cerrar.y >= 0, 'cerrar pedido visible');
+      if (ruta === '/producto/vestido-midi-de-lino') {
+        const enviar = panel.getByRole('button', { name: 'Enviar pedido por WhatsApp' });
+        await enviar.scrollIntoViewIfNeeded();
+        const e = await enviar.boundingBox();
+        assert.equal(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('[type=submit]'), [e.x + e.width / 2, e.y + e.height / 2]), true, 'Enviar pedido tapado');
+        // El encabezado del panel queda fijo al scrollear el formulario.
+        assert.ok((await panel.getByRole('button', { name: 'Cerrar pedido' }).boundingBox()).y >= 0, 'cerrar sigue a la vista');
+        await page.evaluate(() => localStorage.clear());
+      }
+      await ctx.close();
+    }
+  });
+
+  test(`${ancho}px · campos ≥ 16px (sin zoom en iOS) y contraste AA`, async () => {
+    for (const ruta of RUTAS) {
+      const { ctx, page } = await abrir(ruta, ancho);
+      if (ruta === '/') await page.locator('[data-pedido-abrir]').click();
+      const chicos = await page.$$eval('input:not([type=radio]):not([type=checkbox]), select, textarea', (els) => els.filter((e) => parseFloat(getComputedStyle(e).fontSize) < 16).map((e) => e.name));
+      assert.deepEqual(chicos, [], `campos < 16px en ${ruta}`);
+      const fallas = await page.evaluate(() => {
+        const rgb = (c) => (c.match(/[\d.]+/g) || []).map(Number);
+        const lum = ([r, g, b]) => [r, g, b].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+        const fondo = (el) => { for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length === 3 || c[3] === 1) return c.slice(0, 3); } return [255, 255, 255]; };
+        const out = [];
+        const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n; (n = w.nextNode());) {
+          const el = n.parentElement;
+          if (!n.textContent.trim() || !el.checkVisibility() || el.closest('.sr-only, dialog:not([open]), [aria-hidden=true]')) continue;
+          const cs = getComputedStyle(el);
+          const [a, b] = [lum(rgb(cs.color)), lum(fondo(el))];
+          const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+          const grande = parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && Number(cs.fontWeight) >= 700);
+          if (ratio < (grande ? 3 : 4.5)) out.push(`${n.textContent.trim().slice(0, 30)} (${ratio.toFixed(2)})`);
+        }
+        return out;
+      });
+      assert.deepEqual(fallas, [], `contraste bajo en ${ruta}`);
+      await ctx.close();
+    }
+  });
+}
+
+test('SEO: Open Graph, schema de tienda y de producto, sitemap', async () => {
+  const { ctx, page } = await abrir('/', 1440);
+  const ld = () => page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => JSON.parse(x.textContent)));
+  const meta = (p) => page.locator(`meta[property="${p}"], meta[name="${p}"]`).getAttribute('content');
+  assert.match(await meta('og:image'), /\/og\.png$/);
+  assert.equal(await meta('twitter:card'), 'summary_large_image');
+  assert.equal((await ctx.request.get(await meta('og:image'))).status(), 200);
+  const [tienda] = await ld();
+  assert.equal(tienda['@type'], 'ClothingStore');
+  assert.equal(tienda.address.streetAddress, 'Eva Perón y Tambor de Tacuarí');
+  assert.deepEqual(tienda.openingHoursSpecification.map((h) => [h.dayOfWeek.length, h.opens, h.closes]), [[6, '08:00', '20:00'], [1, '09:00', '13:00']]);
+  const sitemap = await (await ctx.request.get(BASE + '/sitemap.xml')).text();
+  const fichas = [...sitemap.matchAll(/<loc>[^<]*\/producto\/([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(fichas.length, 6);
+  for (const slug of fichas) {
+    await page.goto(`${BASE}/producto/${slug}`);
+    const producto = (await ld()).find((x) => x['@type'] === 'Product');
+    assert.ok(producto, `schema Product en ${slug}`);
+    assert.equal(producto.offers.priceCurrency, 'ARS');
+    assert.ok(producto.offers.price > 0);
+    assert.match(producto.offers.availability, /schema\.org\/(InStock|OutOfStock)$/);
+    assert.match(await page.locator('link[rel=canonical]').getAttribute('href'), new RegExp(`/producto/${slug}$`));
+  }
+  await ctx.close();
 });

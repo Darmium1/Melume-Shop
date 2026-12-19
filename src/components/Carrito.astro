@@ -4,12 +4,12 @@ import { getSite } from '../lib/content';
 // One order for the three lines. Items live in localStorage (src/scripts/pedido.ts); the form builds the WhatsApp message.
 const { tienda, zonas } = await getSite();
 const campo = 'min-h-12 w-full rounded-md filete bg-blanco px-3 py-2 aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-negro aria-[invalid=true]:bg-palido';
-const opcion = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-md filete px-3 py-2 has-checked:bg-pastel';
+const opcion = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-md filete px-3 py-2 leading-tight hover:bg-palido has-checked:bg-pastel has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-negro';
 ---
 <dialog id="pedido" aria-labelledby="pedido-titulo" data-whatsapp={tienda.whatsapp}
   class="panel ml-auto h-dvh max-h-none w-full max-w-md border-l border-negro bg-blanco p-0 text-negro backdrop:bg-negro/40">
   <form class="flex min-h-full flex-col pt-[env(safe-area-inset-top)] pb-[max(1.5rem,env(safe-area-inset-bottom))]" novalidate data-pedido-form>
-    <div class="flex h-(--cabecera) items-center justify-between gap-2 border-b border-negro px-4">
+    <div class="sticky top-0 z-10 -mt-[env(safe-area-inset-top)] flex h-[calc(var(--cabecera)+env(safe-area-inset-top))] items-end justify-between gap-2 border-b border-negro bg-blanco px-4 pt-[env(safe-area-inset-top)] pb-[calc((var(--cabecera)-2.75rem)/2)]">
       <h2 id="pedido-titulo" class="titular text-2xl">Tu pedido</h2>
       <button type="button" class="grid size-11 place-items-center rounded-md filete hover:bg-palido" aria-label="Cerrar pedido" data-pedido-cerrar>
         <Icono nombre="cerrar" class="size-6" />
@@ -18,7 +18,7 @@ const opcion = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-md filet
 
     <div class="flex flex-col gap-6 px-4 pt-4">
       <p data-pedido-vacio class="rounded-md bg-palido p-4">Todavía no sumaste nada. Elegí talle y color en un producto y tocá "Agregar al pedido".</p>
-      <ul data-pedido-items class="flex flex-col divide-y divide-negro/20 border-y border-negro" aria-label="Productos del pedido"></ul>
+      <ul data-pedido-items class="flex flex-col divide-y divide-negro/20 border-b border-negro" aria-label="Productos del pedido"></ul>
       <template data-pedido-item>
         <li class="flex gap-3 py-3">
           <div class="min-w-0 flex-1">
@@ -59,7 +59,7 @@ const opcion = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-md filet
 
         <fieldset class="flex flex-col gap-2" data-campo="pago">
           <legend class="mb-2 font-semibold">Forma de pago</legend>
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid gap-2 min-[400px]:grid-cols-2">
             {(tienda.pagos ?? []).map((p) => <label class={opcion}><input type="radio" name="pago" value={p} class="size-5 accent-negro" /> {p}</label>)}
           </div>
         </fieldset>
