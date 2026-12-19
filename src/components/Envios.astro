@@ -18,6 +18,7 @@ const { tienda, zonas } = await getSite();
         <h3 class="titular mb-3 text-2xl">Retiro en el showroom</h3>
         <p class="mb-3">Sin costo, en {tienda.direccion}. Te avisamos cuando está listo.</p>
         <ul class="text-gris">{tienda.horarios.map((h) => <li>{h.dias}: {rangoHs(h.desde, h.hasta)}</li>)}</ul>
+        <iframe src="https://www.google.com/maps?q=Eva+Per%C3%B3n+y+Tambor+de+Tacuar%C3%AD,+Posadas&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa: showroom MeLuMe en Eva Perón y Tambor de Tacuarí, Posadas" class="mt-4 block h-48 w-full rounded-md filete bg-hueso sm:h-56"></iframe>
       </article>
     </div>
   </div>

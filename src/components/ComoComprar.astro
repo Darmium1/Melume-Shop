@@ -19,6 +19,6 @@ const pasos = [
         </li>
       ))}
     </ol>
-    {tienda.pagos && <p class="mt-8 max-w-[60ch]"><b class="font-semibold">Formas de pago:</b> {tienda.pagos.join(', ').replace(/, ([^,]*)$/, ' y $1')}.</p>}
+    {tienda.pagos && <p class="mt-8"><b class="font-semibold">Formas de pago:</b> {tienda.pagos.join(', ').replace(/, ([^,]*)$/, ' y $1')}.</p>}
   </div>
 </section>

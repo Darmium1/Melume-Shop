@@ -9,7 +9,7 @@ const { instagram, fotoLinea } = await getSite();
     <li data-hero-item>
       <a href={`/${l.slug}`} class="group block h-full overflow-hidden rounded-md filete bg-blanco no-underline">
         <Foto src={fotoLinea[l.slug]} alt={`Línea ${l.nombre}`} eager={i === 0} sizes="(min-width: 61.25rem) 28vw, 32vw" class="border-b border-negro transition-transform duration-300 ease-out-fuerte group-hover:scale-[1.02] motion-reduce:transition-none" />
-        <span class="relative flex flex-col gap-1 bg-pastel px-2.5 pt-6 pb-3 sm:px-4 sm:pt-7 sm:pb-4">
+        <span class="relative flex flex-col justify-center gap-1 bg-pastel px-3 pt-7 pb-4 sm:px-5 sm:pt-8 sm:pb-5">
           <span class="absolute top-2.5 left-1/2 size-2.5 -translate-x-1/2 rounded-full bg-blanco filete" aria-hidden="true"></span>
           <span class="titular text-[clamp(1.1rem,0.6rem+2.4vw,2.25rem)] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{l.nombre}</span>
           {instagram[l.slug] && <span class="text-[clamp(0.75rem,0.65rem+0.5vw,1rem)] break-all">{arroba(instagram[l.slug])}</span>}

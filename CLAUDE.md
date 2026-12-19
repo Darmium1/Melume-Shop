@@ -55,7 +55,7 @@ Catálogo con carrito que arma el pedido y lo envía por WhatsApp. Sin pasarela 
   - `hueso` #EDE7E3 — fondo de foto y placeholders. Nada de degradés, brillos ni rosa saturado.
 - **Tipografías** (self-hosted con Fontsource): Bricolage Grotesque 700–800 para títulos y precios (interlineado ~.98, tracking -0.025em); Figtree 400–600 para texto e interfaz, cuerpo 17px.
 - **Componentes de la dirección**: cards con filete y radio chico (≤ 8px), foto 4:5 arriba y una etiqueta pastel con precio grande + talles. Casilleros con filete para categorías. Agujero de etiqueta (círculo blanco con filete) solo en el hero y la reseña.
-- **Hero**: titular + bajada con envíos a la izquierda; a la derecha (abajo en mobile) 3 recuadros, uno por línea: foto 4:5, etiqueta pastel con el nombre (Mujer / Hombre / Kids) y su @ de Instagram. Llevan a `/mujer`, `/hombre`, `/kids`. Fotos de línea en Keystatic → Datos de la tienda.
+- **Hero**: titular + bajada a la izquierda (centrado vertical con las etiquetas; envíos va en su sección); a la derecha (abajo en mobile) 3 recuadros, uno por línea: foto 4:5, etiqueta pastel con el nombre (Mujer / Hombre / Kids) y su @ de Instagram. Llevan a `/mujer`, `/hombre`, `/kids`. Fotos de línea en Keystatic → Datos de la tienda.
 - **Header**: logo, segmentado Mujer · Hombre · Kids (≥ 980px), botón negro "Pedido" con contador pastel y menú en panel lateral.
 - **Animación**: corta. Entrada de los 3 recuadros (y 16px + opacidad, stagger 60ms), reveals en scroll una sola vez, paneles laterales 260ms con curva de drawer, pulso del contador al agregar, press de botones a `scale(.97)`. Todo con `gsap.matchMedia()` / `prefers-reduced-motion`.
 

@@ -113,9 +113,10 @@ test('WhatsApp: número correcto y nunca visible en textos', async () => {
     const { ctx, page } = await abrir(ruta, 390);
     const was = await page.$$eval('a[href*="wa.me"]', (as) => as.map((a) => ({ href: a.href, texto: (a.getAttribute('aria-label') || a.textContent).trim() })));
     assert.ok(was.length >= 1);
+    if (ruta === '/') assert.ok(was.some((w) => w.texto === 'Escribinos por WhatsApp'), 'botón de Contacto');
     for (const w of was) {
       assert.equal(waNumero(w.href), WA, w.href);
-      assert.equal(w.texto, 'Consultanos por WhatsApp', `texto del botón en ${ruta}`);
+      assert.ok(['Consultanos por WhatsApp', 'Escribinos por WhatsApp'].includes(w.texto), `texto del botón en ${ruta}: ${w.texto}`);
     }
     assert.doesNotMatch(await page.locator('body').innerText(), /3764|374722/, `número visible en ${ruta}`);
     await ctx.close();
@@ -128,7 +129,8 @@ test('contenido: horarios con "hs", envíos visibles en home, producto y pedido'
   assert.match(texto, /Lunes a sábado: 8 a 20 hs/);
   assert.match(texto, /Domingo: 9 a 13 hs/);
   assert.doesNotMatch(texto, /\d h\b/);
-  assert.match(await page.locator('#hero-titulo').locator('..').innerText(), /Posadas y Garupá/);
+  assert.match(await page.locator('#envios').innerText(), /Posadas y Garupá/);
+  assert.equal(await page.locator('#envios iframe[loading=lazy][title]').count(), 1, 'minimapa en retiro');
   assert.equal(await page.locator('[data-hero-item] a').count(), 3, 'tres recuadros de línea');
   assert.deepEqual((await page.locator('[data-hero-item]').allInnerTexts()).map((t) => t.replace(/\s+/g, ' ').trim()).map((t) => t.split(' ').slice(-2).join(' ')),
     ['Mujer @melume.shop', 'Hombre @melume_men', 'Kids @bebitos.mv']);
