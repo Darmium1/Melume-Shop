@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 142" role="img" aria-label="MeLuMe Shop">
+  <!-- Redibujado del logo original (logo-original.jpg): dos rombos superpuestos, M lila y "MELUME · SHOP ·". -->
+  <g fill="none" stroke="#77727A" stroke-width=".9">
+    <!-- Rombos entrelazados: solo los tramos que se ven en el original. -->
+    <path d="M67 5.5.5 72 67 138.5M67 5.5 97 35.5M133.5 72 67 138.5M83.4 5.5 149.4 72 83.4 138M83.4 5.5 75.2 13.7M17.4 72 83.4 138"/>
+  </g>
+  <g fill="#DDA7C9">
+    <path d="M42 34.2h5v62.6h-5zM36.5 32.8h11.5v2.2H36.5zM45.5 32.8h12.5l17.8 59.8-3.4 6.6zM96.3 32.8h3.3L75.2 99.2h-2.8zM98.5 34.2h10.5v62.6H98.5zM96 32.8h22.5v2.2H96zM32 96.8h25v2.4H32zM90 96.8h28.5v2.4H90z"/>
+  </g>
+  <g fill="none" stroke="#16121A" stroke-width="2.3" stroke-linejoin="miter">
+    <path d="M31 75V62l6.5 9.5L44 62v13M58.5 62h-9v12h9.2M49.5 68h8M64 61.8V74h8.4M77 61.8V70a5 5 0 0 0 10 0v-8.2M93 75V62l6.5 9.5L106 62v13M120 62h-9v12h9.2M111 68h8"/>
+  </g>
+  <g fill="none" stroke="#16121A" stroke-width="1">
+    <path d="M66 104.4c-.4-.8-1.2-1.2-2.1-1.2-1.2 0-2.1.7-2.1 1.7 0 2.3 4.4 1.3 4.4 3.7 0 1.1-.9 1.8-2.3 1.8-1 0-1.9-.5-2.3-1.3M69 103v7M73.5 103v7M69 106.5h4.5M84.5 110v-7h2.3a2 2 0 0 1 0 4h-2.3"/>
+    <circle cx="78.6" cy="106.5" r="3.4"/>
+  </g>
+  <g fill="#16121A"><circle cx="58.2" cy="106.6" r=".95"/><circle cx="91.8" cy="106.6" r=".95"/></g>
+</svg>

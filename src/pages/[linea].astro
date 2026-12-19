@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Grilla from '../components/Grilla.astro';
+import Categorias from '../components/Categorias.astro';
+import Icono from '../components/Icono.astro';
+import { LINEAS, arroba, getSite } from '../lib/content';
+
+export function getStaticPaths() {
+  return LINEAS.map((l) => ({ params: { linea: l.slug }, props: { linea: l } }));
+}
+const { linea } = Astro.props;
+const { productos, categorias, instagram } = await getSite();
+const propios = productos.filter((p) => p.linea === linea.slug);
+const cats = categorias.filter((c) => c.lineas.includes(linea.slug) && propios.some((p) => p.categoria === c.slug));
+const ig = instagram[linea.slug];
+---
+<Base title={`${linea.nombre} · MeLuMe Showroom`} description={`${linea.bajada} en MeLuMe Showroom, Posadas. Precios a la vista y pedido por WhatsApp. Envíos a Posadas y Garupá.`}>
+  <section aria-labelledby="linea-titulo" class="border-b border-negro bg-palido">
+    <div class="contenedor flex flex-col gap-3 py-10 lg:py-14">
+      <h1 id="linea-titulo" class="titular text-[clamp(2.6rem,1.8rem+4vw,5rem)]">{linea.nombre}</h1>
+      <p class="text-lg">{linea.bajada}. Envíos a Posadas y Garupá, o retiro en el showroom.</p>
+      {ig && <a href={ig} target="_blank" rel="noopener" class="link inline-flex min-h-11 items-center gap-2 self-start"><Icono nombre="instagram" class="size-5" />{arroba(ig)} en Instagram</a>}
+    </div>
+  </section>
+  {cats.length > 1 && (
+    <section aria-labelledby="linea-cats" class="border-b border-negro">
+      <div class="contenedor py-8">
+        <h2 id="linea-cats" class="mb-4 text-lg font-semibold">Categorías</h2>
+        <Categorias categorias={cats} linea={linea.slug} />
+      </div>
+    </section>
+  )}
+  <section aria-labelledby="linea-productos">
+    <div class="contenedor seccion">
+      <h2 id="linea-productos" class="titular-seccion mb-6">Todo {linea.nombre}</h2>
+      {propios.length ? <Grilla productos={propios} /> : <p class="rounded-md bg-palido p-5">Estamos cargando los productos de esta línea. Mientras, mirá lo que vamos subiendo en Instagram.</p>}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,24 @@
+---
+import { getSite, rangoHs } from '../lib/content';
+const { tienda, zonas } = await getSite();
+---
+<section id="envios" aria-labelledby="envios-titulo" class="border-b border-negro bg-palido">
+  <div class="contenedor seccion">
+    <h2 id="envios-titulo" class="titular-seccion mb-3">Envíos y retiro</h2>
+    <p class="mb-8 max-w-[44ch] text-lg">Te lo llevamos a tu casa o lo pasás a buscar. Lo elegís al armar el pedido.</p>
+    <div class="grid gap-4 md:grid-cols-2">
+      <article class="rounded-md filete bg-blanco p-5 sm:p-6" data-reveal>
+        <h3 class="titular mb-3 text-2xl">Envío a domicilio</h3>
+        <p class="mb-3">Llegamos a {zonas.map((z) => z.nombre).join(' y ')}. El costo depende de la zona: te lo pasamos por WhatsApp junto con el plazo, antes de cerrar el pedido.</p>
+        {zonas.some((z) => z.nota) && (
+          <ul class="flex flex-col gap-1 text-gris">{zonas.filter((z) => z.nota).map((z) => <li><b class="font-semibold text-negro">{z.nombre}:</b> {z.nota}</li>)}</ul>
+        )}
+      </article>
+      <article class="rounded-md filete bg-blanco p-5 sm:p-6" data-reveal>
+        <h3 class="titular mb-3 text-2xl">Retiro en el showroom</h3>
+        <p class="mb-3">Sin costo, en {tienda.direccion}. Te avisamos cuando está listo.</p>
+        <ul class="text-gris">{tienda.horarios.map((h) => <li>{h.dias}: {rangoHs(h.desde, h.hasta)}</li>)}</ul>
+      </article>
+    </div>
+  </div>
+</section>

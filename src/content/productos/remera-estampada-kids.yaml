@@ -1,0 +1,18 @@
+nombre: Remera estampada kids
+linea: kids
+categoria: remeras-y-tops
+precio: 9900
+talles:
+  - '4'
+  - '6'
+  - '8'
+  - '10'
+  - '12'
+colores:
+  - Blanco
+  - Celeste
+fotos: []
+disponible: true
+destacado: false
+descripcion: ''
+ejemplo: true

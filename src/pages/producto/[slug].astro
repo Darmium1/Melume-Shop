@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import Icono from '../../components/Icono.astro';
+import { LINEAS, getSite, waLink } from '../../lib/content';
+import { pesos } from '../../lib/pedido';
+
+export async function getStaticPaths() {
+  const { productos } = await getSite();
+  return productos.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const { tienda } = await getSite();
+const linea = LINEAS.find((l) => l.slug === p.linea)!;
+const fotos = p.fotos.length ? p.fotos : [null];
+const opcion = 'flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md filete bg-blanco px-3 font-medium has-checked:bg-negro has-checked:text-blanco has-focus-visible:outline-2 has-focus-visible:outline-offset-2';
+---
+<Base title={`${p.nombre} · MeLuMe Showroom`} description={`${p.nombre}: ${pesos(p.precio)}. ${linea.bajada} en MeLuMe Showroom, Posadas. Pedido por WhatsApp, envíos a Posadas y Garupá.`}>
+  <div class="contenedor grid gap-8 pt-6 pb-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14 lg:pt-10">
+    <nav aria-label="Ubicación" class="-my-3 text-sm text-gris lg:col-span-2">
+      <a href={`/${linea.slug}`} class="link inline-flex min-h-11 items-center">{linea.nombre}</a>
+      {p.categoriaNombre && <> · <a href={`/catalogo?${new URLSearchParams({ linea: p.linea, categoria: p.categoria ?? '' })}`} class="link inline-flex min-h-11 items-center">{p.categoriaNombre}</a></>}
+    </nav>
+
+    <div class="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0" aria-label="Fotos">
+      {fotos.map((f, i) => (
+        <div class:list={['w-[85%] flex-none snap-center overflow-hidden rounded-md filete sm:w-auto', fotos.length === 1 && 'w-full sm:col-span-2 lg:max-w-xl']}>
+          <Foto src={f} alt={`${p.nombre}${fotos.length > 1 ? `, foto ${i + 1}` : ''}`} eager={i === 0} sizes="(min-width: 61.25rem) 50vw, 85vw" />
+        </div>
+      ))}
+    </div>
+
+    <form class="flex flex-col gap-6 lg:sticky lg:top-[calc(var(--cabecera)+2rem)] lg:self-start" data-agregar novalidate
+      data-slug={p.slug} data-nombre={p.nombre} data-precio={p.precio}>
+      <div class="flex flex-col gap-3">
+        <h1 class="titular text-[clamp(2rem,1.5rem+2.4vw,3.25rem)]">{p.nombre}</h1>
+        {p.ejemplo && <p class="text-sm text-gris">[PRODUCTO DE EJEMPLO]</p>}
+        <p class="etiqueta self-start px-4 py-3"><span class="precio text-[2rem]">{pesos(p.precio)}</span></p>
+        {p.descripcion && <p class="max-w-[48ch]">{p.descripcion}</p>}
+      </div>
+
+      {p.talles.length > 0 && (
+        <fieldset data-campo="talle">
+          <legend class="mb-2 font-semibold">Talle</legend>
+          <div class="flex flex-wrap gap-2">{p.talles.map((t) => <label class={opcion}><input type="radio" name="talle" value={t} class="sr-only" />{t}</label>)}</div>
+        </fieldset>
+      )}
+      {p.colores.length > 0 && (
+        <fieldset data-campo="color">
+          <legend class="mb-2 font-semibold">Color</legend>
+          <div class="flex flex-wrap gap-2">{p.colores.map((c) => <label class={opcion}><input type="radio" name="color" value={c} class="sr-only" />{c}</label>)}</div>
+        </fieldset>
+      )}
+
+      {p.disponible ? (
+        <>
+          <div class="flex flex-wrap items-end gap-3">
+            <label class="flex flex-col gap-1 font-semibold">Cantidad
+              <input type="number" name="cantidad" value="1" min="1" max="20" inputmode="numeric" class="min-h-12 w-24 rounded-md filete px-3 font-normal" />
+            </label>
+            <button type="submit" class="btn-negro flex-1 text-lg" data-cta><Icono nombre="bolsa" />Agregar al pedido</button>
+          </div>
+          <p class="font-semibold empty:hidden" role="status" data-agregar-estado></p>
+        </>
+      ) : (
+        <div class="rounded-md bg-palido p-4">
+          <p class="mb-3 font-semibold">Sin stock por ahora.</p>
+          <a href={waLink(tienda.whatsapp, `¡Hola! ¿Va a volver a entrar ${p.nombre}?`)} target="_blank" rel="noopener" class="btn-negro"><Icono nombre="whatsapp" />Consultanos por WhatsApp</a>
+        </div>
+      )}
+
+      <div class="rounded-md filete p-4 text-[0.975rem]">
+        <p class="mb-1 font-semibold">¿Llega a tu zona?</p>
+        <p>Enviamos a domicilio en Posadas y Garupá, o lo retirás en el showroom. El costo del envío y el stock te los confirmamos por WhatsApp.</p>
+      </div>
+    </form>
+  </div>
+</Base>
+<script>
+  import { sumar } from '../../scripts/pedido-store';
+  const form = document.querySelector<HTMLFormElement>('[data-agregar]');
+  const estado = document.querySelector<HTMLElement>('[data-agregar-estado]');
+  form?.addEventListener('change', (e) => {
+    (e.target as Element).closest('fieldset')?.removeAttribute('aria-invalid');
+    if (estado) estado.textContent = '';
+  });
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!estado) return;
+    const f = new FormData(form);
+    for (const campo of ['talle', 'color']) {
+      const grupo = form.querySelector<HTMLFieldSetElement>(`[data-campo="${campo}"]`);
+      if (grupo && !f.get(campo)) {
+        grupo.setAttribute('aria-invalid', 'true');
+        estado.textContent = `Elegí un ${campo}.`;
+        grupo.querySelector('input')?.focus();
+        return;
+      }
+    }
+    const cantidad = Math.min(20, Math.max(1, Math.round(Number(f.get('cantidad')) || 1)));
+    const { slug, nombre, precio } = form.dataset;
+    sumar({ slug: slug!, nombre: nombre!, precio: Number(precio), talle: (f.get('talle') as string) || undefined, color: (f.get('color') as string) || undefined, cantidad });
+    estado.textContent = `Listo, sumamos ${cantidad === 1 ? '1 unidad' : `${cantidad} unidades`} a tu pedido. Lo ves arriba, en "Pedido".`;
+  });
+</script>

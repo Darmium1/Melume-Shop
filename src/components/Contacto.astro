@@ -1,0 +1,24 @@
+---
+import Icono from './Icono.astro';
+import { getSite, rangoHs, waLink, WA_TEXTO } from '../lib/content';
+const { tienda } = await getSite();
+---
+<section id="contacto" aria-labelledby="contacto-titulo" class="bg-palido">
+  <div class="contenedor seccion grid gap-8 md:grid-cols-3">
+    <h2 id="contacto-titulo" class="titular-seccion md:col-span-3">Contacto y horarios</h2>
+    <div data-reveal>
+      <h3 class="mb-2 font-semibold">Showroom</h3>
+      <p class="mb-2">{tienda.direccion}</p>
+      {tienda.mapa && <a href={tienda.mapa} target="_blank" rel="noopener" class="link inline-flex min-h-11 items-center gap-2"><Icono nombre="mapa" class="size-5" />Cómo llegar</a>}
+    </div>
+    <div data-reveal>
+      <h3 class="mb-2 font-semibold">Horarios</h3>
+      <ul>{tienda.horarios.map((h) => <li>{h.dias}: {rangoHs(h.desde, h.hasta)}</li>)}</ul>
+    </div>
+    <div data-reveal>
+      <h3 class="mb-2 font-semibold">WhatsApp</h3>
+      <p class="mb-4">Te respondemos rápido, también para consultar talles.</p>
+      <a href={waLink(tienda.whatsapp, WA_TEXTO)} target="_blank" rel="noopener" class="btn-negro" data-cta><Icono nombre="whatsapp" />Consultanos por WhatsApp</a>
+    </div>
+  </div>
+</section>

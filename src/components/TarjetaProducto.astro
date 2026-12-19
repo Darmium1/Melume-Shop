@@ -1,0 +1,22 @@
+---
+import Foto from './Foto.astro';
+import { pesos } from '../lib/pedido';
+import type { Producto } from '../lib/content';
+interface Props { p: Producto; eager?: boolean }
+const { p, eager } = Astro.props;
+---
+<article class="group relative flex flex-col overflow-hidden rounded-md filete bg-blanco" data-reveal
+  data-producto data-linea={p.linea} data-categoria={p.categoria} data-talles={p.talles.join('|')}>
+  <Foto src={p.fotos[0]} alt={p.nombre} eager={eager} class="border-b border-negro" />
+  <div class="flex flex-1 flex-col gap-2 p-3 sm:p-4">
+    <h3 class="text-[1.0625rem] leading-tight font-semibold">
+      <a href={`/producto/${p.slug}`} class="block min-h-6 no-underline after:absolute after:inset-0 group-hover:underline">{p.nombre}</a>
+    </h3>
+    {p.ejemplo && <p class="text-sm text-gris">[PRODUCTO DE EJEMPLO]</p>}
+    <div class="etiqueta mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+      <span class="precio text-[clamp(1.2rem,1rem+0.8vw,1.5rem)]">{pesos(p.precio)}</span>
+      {p.talles.length > 0 && <span class="text-sm"><span class="sr-only">Talles: </span>{p.talles.join(' · ')}</span>}
+    </div>
+    <p class="text-sm text-gris">{p.disponible ? 'Envío a Posadas y Garupá' : 'Sin stock por ahora'}</p>
+  </div>
+</article>

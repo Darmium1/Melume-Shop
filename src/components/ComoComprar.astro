@@ -1,0 +1,24 @@
+---
+import { getSite } from '../lib/content';
+const { tienda } = await getSite();
+const pasos = [
+  ['Elegí', 'Entrá al producto, elegí talle y color, y tocá "Agregar al pedido". Podés sumar de las tres líneas.'],
+  ['Completá', 'En "Pedido", arriba, poné si querés envío o retiro, cómo pagás y tu nombre.'],
+  ['Envialo', 'Se abre WhatsApp con el pedido escrito. Te confirmamos stock y envío, y coordinamos el pago.'],
+];
+---
+<section id="como-comprar" aria-labelledby="como-titulo" class="border-b border-negro">
+  <div class="contenedor seccion">
+    <h2 id="como-titulo" class="titular-seccion mb-8">Cómo comprar</h2>
+    <ol class="grid gap-4 md:grid-cols-3">
+      {pasos.map(([t, d], i) => (
+        <li class="flex flex-col gap-3 rounded-md filete p-5 sm:p-6" data-reveal>
+          <span class="grid size-11 place-items-center rounded-full bg-pastel precio text-xl" aria-hidden="true">{i + 1}</span>
+          <h3 class="titular text-2xl">{t}</h3>
+          <p>{d}</p>
+        </li>
+      ))}
+    </ol>
+    {tienda.pagos && <p class="mt-8 max-w-[60ch]"><b class="font-semibold">Formas de pago:</b> {tienda.pagos.join(', ').replace(/, ([^,]*)$/, ' y $1')}.</p>}
+  </div>
+</section>

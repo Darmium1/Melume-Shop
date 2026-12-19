@@ -1,0 +1,16 @@
+nombre: Vestido midi de lino
+linea: mujer
+categoria: vestidos-y-faldas
+precio: 32900
+talles:
+  - 'S'
+  - 'M'
+  - 'L'
+colores:
+  - Natural
+  - Negro
+fotos: []
+disponible: true
+destacado: true
+descripcion: ''
+ejemplo: true

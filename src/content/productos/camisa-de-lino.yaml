@@ -1,0 +1,17 @@
+nombre: Camisa de lino
+linea: hombre
+categoria: camisas
+precio: 27900
+talles:
+  - 'M'
+  - 'L'
+  - 'XL'
+  - 'XXL'
+colores:
+  - Blanco
+  - Celeste
+fotos: []
+disponible: true
+destacado: true
+descripcion: ''
+ejemplo: true

@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Grilla from '../components/Grilla.astro';
+import { LINEAS, getSite } from '../lib/content';
+const { productos, categorias } = await getSite();
+// Sizes in shop order: letters, then numbers, then baby months.
+const LETRAS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
+const peso = (t: string) => (LETRAS.includes(t.toUpperCase()) ? LETRAS.indexOf(t.toUpperCase()) : /^\d+m$/i.test(t) ? 1000 + parseInt(t) : /^\d+$/.test(t) ? 100 + Number(t) : 5000);
+const talles = [...new Set(productos.flatMap((p) => p.talles))].sort((a, b) => peso(a) - peso(b) || a.localeCompare(b));
+const control = 'min-h-12 w-full rounded-md filete bg-blanco px-3 py-2';
+---
+<Base title="Catálogo · MeLuMe Showroom" description="Todo el catálogo de MeLuMe Showroom: mujer y talles grandes, hombre y kids. Filtrá por categoría y talle, y armá tu pedido por WhatsApp.">
+  <section aria-labelledby="catalogo-titulo">
+    <div class="contenedor seccion pt-8 lg:pt-12">
+      <h1 id="catalogo-titulo" class="titular mb-6 text-[clamp(2.4rem,1.8rem+3vw,4.25rem)]">Catálogo</h1>
+      <form class="mb-6 grid gap-4 rounded-md filete bg-palido p-4 sm:grid-cols-2 lg:grid-cols-[auto_1fr_1fr_auto] lg:items-end" data-filtros>
+        <fieldset class="sm:col-span-2 lg:col-span-1">
+          <legend class="mb-1 text-sm font-medium">Línea</legend>
+          <div class="flex overflow-hidden rounded-md filete bg-blanco">
+            {[{ slug: '', nombre: 'Todas' }, ...LINEAS].map((l, i) => (
+              <label class:list={['flex min-h-12 flex-1 cursor-pointer items-center justify-center px-4 font-medium has-checked:bg-pastel has-checked:font-semibold has-focus-visible:outline-2 has-focus-visible:-outline-offset-4', i > 0 && 'border-l border-negro']}>
+                <input type="radio" name="linea" value={l.slug} checked={l.slug === ''} class="sr-only" />{l.nombre}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <label class="flex flex-col gap-1 text-sm font-medium">Categoría
+          <select name="categoria" class={control}>
+            <option value="">Todas</option>
+            {categorias.map((c) => <option value={c.slug} data-lineas={c.lineas.join(' ')}>{c.nombre}</option>)}
+          </select>
+        </label>
+        <label class="flex flex-col gap-1 text-sm font-medium">Talle
+          <select name="talle" class={control}>
+            <option value="">Todos</option>
+            {talles.map((t) => <option value={t}>{t}</option>)}
+          </select>
+        </label>
+        <button type="reset" class="btn-borde" data-limpiar>Borrar filtros</button>
+      </form>
+      <p class="mb-4 text-gris" aria-live="polite" data-resultado>{productos.length} productos</p>
+      <Grilla productos={productos} />
+      <p class="rounded-md bg-palido p-5" data-sin-resultados hidden>No encontramos productos con esos filtros. Probá con otro talle o categoría, o consultanos por WhatsApp: puede que lo tengamos en el local.</p>
+    </div>
+  </section>
+</Base>
+<script>
+  // Filters live in the URL (?linea=&categoria=&talle=) so a filtered catalog can be shared and survives a reload.
+  const form = document.querySelector<HTMLFormElement>('[data-filtros]')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-producto]')];
+  const resultado = document.querySelector<HTMLElement>('[data-resultado]')!;
+  const vacio = document.querySelector<HTMLElement>('[data-sin-resultados]')!;
+  const CAMPOS = ['linea', 'categoria', 'talle'] as const;
+
+  function aplicar(actualizarUrl: boolean) {
+    const f = new FormData(form);
+    const v = Object.fromEntries(CAMPOS.map((k) => [k, String(f.get(k) ?? '')]));
+    let n = 0;
+    for (const c of cards) {
+      const ok = (!v.linea || c.dataset.linea === v.linea) && (!v.categoria || c.dataset.categoria === v.categoria) && (!v.talle || c.dataset.talles!.split('|').includes(v.talle));
+      c.hidden = !ok;
+      if (ok) n++;
+    }
+    resultado.textContent = n === 1 ? '1 producto' : `${n} productos`;
+    vacio.hidden = n > 0;
+    if (actualizarUrl) {
+      const q = new URLSearchParams(Object.entries(v).filter(([, x]) => x));
+      history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
+    }
+    dispatchEvent(new CustomEvent('catalogo:filtrado'));
+  }
+
+  // Values from the URL are only accepted if they match an existing option.
+  const params = new URLSearchParams(location.search);
+  for (const k of CAMPOS) {
+    const x = params.get(k);
+    if (!x) continue;
+    const radio = form.querySelector<HTMLInputElement>(`input[name="${k}"][value="${CSS.escape(x)}"]`);
+    const select = form.querySelector<HTMLSelectElement>(`select[name="${k}"]`);
+    if (radio) radio.checked = true;
+    else if (select && [...select.options].some((o) => o.value === x)) select.value = x;
+  }
+  form.addEventListener('change', () => aplicar(true));
+  form.addEventListener('reset', () => setTimeout(() => aplicar(true)));
+  form.addEventListener('submit', (e) => e.preventDefault());
+  aplicar(false);
+</script>

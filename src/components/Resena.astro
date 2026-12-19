@@ -1,0 +1,34 @@
+---
+import Icono from './Icono.astro';
+import { LINEAS, arroba, getSite } from '../lib/content';
+const { tienda, instagram } = await getSite();
+---
+<section aria-labelledby="resena-titulo" class="border-b border-negro">
+  <div class="contenedor seccion grid gap-10 md:grid-cols-2 md:gap-16">
+    <div data-reveal>
+      <h2 id="resena-titulo" class="titular-seccion mb-6">Lo que dicen en Google</h2>
+      {tienda.resenaTexto && (
+        <figure class="etiqueta relative max-w-md rounded-md px-5 pt-9 pb-5 filete">
+          <span class="absolute top-3 left-1/2 size-3 -translate-x-1/2 rounded-full bg-blanco filete" aria-hidden="true"></span>
+          <blockquote class="titular text-[clamp(1.5rem,1.2rem+1.2vw,2.1rem)] font-bold">“{tienda.resenaTexto}”</blockquote>
+          <figcaption class="mt-3">{tienda.resenaAutor}, en Google</figcaption>
+        </figure>
+      )}
+      {tienda.resenasLink && <a href={tienda.resenasLink} target="_blank" rel="noopener" class="link mt-5 inline-flex min-h-11 items-center">Ver las reseñas en Google</a>}
+    </div>
+    <div data-reveal>
+      <h2 class="titular-seccion mb-4">{tienda.seguidores ? `${tienda.seguidores} personas nos siguen en Instagram` : 'Seguinos en Instagram'}</h2>
+      <p class="mb-5 max-w-[42ch] text-lg">Cada línea tiene su cuenta. Ahí subimos lo que va llegando.</p>
+      <ul class="flex flex-col border-t border-negro">
+        {LINEAS.filter((l) => instagram[l.slug]).map((l) => (
+          <li class="border-b border-negro">
+            <a href={instagram[l.slug]} target="_blank" rel="noopener" class="flex min-h-14 items-center justify-between gap-3 py-2 no-underline hover:bg-palido">
+              <span class="titular text-2xl">{l.nombre}</span>
+              <span class="flex items-center gap-2 text-gris"><Icono nombre="instagram" class="size-5" />{arroba(instagram[l.slug])}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

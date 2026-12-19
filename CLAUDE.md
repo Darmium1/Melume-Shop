@@ -45,7 +45,19 @@ Catálogo con carrito que arma el pedido y lo envía por WhatsApp. Sin pasarela 
 - Las fotos de los productos son las protagonistas: fondos limpios, mucho aire, nada que compita con la ropa.
 - Evitar: rosa chicle saturado, estética infantil en toda la web (bebés es solo una categoría), plantillas genéricas de e-commerce, brillos y degradados recargados.
 - Logo: solo hay versión en baja resolución. Redibujarlo en SVG fiel al original (no rediseñarlo) cuando se construya.
-- La dirección elegida se documenta acá cuando se elija.
+- **Dirección elegida: 2 · "Etiqueta"** (ref. `/direcciones/2.html`), con el selector de líneas del hero tomado de la 3. La etiqueta colgante de la prenda como sistema: fondo blanco, filete negro de 1px, pastel solo en las etiquetas.
+- **Logo**: `src/assets/logo.svg` (redibujo fiel de `logo-original.jpg`: dos rombos entrelazados gris #77727A, M serif lila #DDA7C9, "MELUME" y "· SHOP ·" en negro). `logo-marca.svg` (rombos + M) para el header y el favicon, acompañado de "MELUME · SHOP" en texto. El lila es solo del logo.
+- **Paleta** (tokens en `src/styles/global.css`):
+  - `blanco` #FFFFFF — fondo general.
+  - `palido` #F8EEEC — bandas (Envíos, Contacto), hover y paneles de filtros.
+  - `pastel` #EECBD0 — etiquetas: precio, recuadros de línea, contador del pedido, opción elegida.
+  - `negro` #16121A — texto, filetes, botones rellenos. `gris` #5F575B — textos secundarios (AA sobre blanco, pálido y pastel).
+  - `hueso` #EDE7E3 — fondo de foto y placeholders. Nada de degradés, brillos ni rosa saturado.
+- **Tipografías** (self-hosted con Fontsource): Bricolage Grotesque 700–800 para títulos y precios (interlineado ~.98, tracking -0.025em); Figtree 400–600 para texto e interfaz, cuerpo 17px.
+- **Componentes de la dirección**: cards con filete y radio chico (≤ 8px), foto 4:5 arriba y una etiqueta pastel con precio grande + talles. Casilleros con filete para categorías. Agujero de etiqueta (círculo blanco con filete) solo en el hero y la reseña.
+- **Hero**: titular + bajada con envíos a la izquierda; a la derecha (abajo en mobile) 3 recuadros, uno por línea: foto 4:5, etiqueta pastel con el nombre (Mujer / Hombre / Kids) y su @ de Instagram. Llevan a `/mujer`, `/hombre`, `/kids`. Fotos de línea en Keystatic → Datos de la tienda.
+- **Header**: logo, segmentado Mujer · Hombre · Kids (≥ 980px), botón negro "Pedido" con contador pastel y menú en panel lateral.
+- **Animación**: corta. Entrada de los 3 recuadros (y 16px + opacidad, stagger 60ms), reveals en scroll una sola vez, paneles laterales 260ms con curva de drawer, pulso del contador al agregar, press de botones a `scale(.97)`. Todo con `gsap.matchMedia()` / `prefers-reduced-motion`.
 
 ## Reglas de código
 - Mobile first (la mayoría compra desde el celular). Componentes chicos y reutilizables; datos en Keystatic, no hardcodeados.

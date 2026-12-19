@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import { asset } from '../lib/content';
+// Shows the optimized photo, or a neutral 4:5 placeholder until the real photo is uploaded in Keystatic.
+interface Props { src?: string | null; alt: string; sizes?: string; class?: string; eager?: boolean }
+const { src, alt, sizes = '(min-width: 61.25rem) 25vw, 50vw', class: clase = '', eager = false } = Astro.props;
+const img = asset(src);
+---
+{img ? (
+  <Image src={img} alt={alt} widths={[320, 480, 720, 1080]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} class:list={['aspect-[4/5] w-full bg-hueso object-cover', clase]} />
+) : (
+  <div class:list={['flex aspect-[4/5] w-full items-center justify-center bg-hueso p-3 text-center text-sm leading-snug text-gris', clase]} role="img" aria-label={`Foto pendiente: ${alt}`}>
+    <span aria-hidden="true">[FOTO PENDIENTE]<br />4:5</span>
+  </div>
+)}

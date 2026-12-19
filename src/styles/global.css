@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/index.css";
+@import "@fontsource-variable/figtree/index.css";
+
+/* Dirección 2 · Etiqueta (ver CLAUDE.md): blanco, filete negro de 1px y pastel en las etiquetas. */
+@theme {
+  --color-blanco: #FFFFFF;
+  --color-palido: #F8EEEC;
+  --color-pastel: #EECBD0;
+  --color-lila: #DDA7C9;
+  --color-negro: #16121A;
+  --color-hueso: #EDE7E3;
+  --color-gris: #5F575B;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --ease-out-fuerte: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  :root { --cabecera: 3.75rem; }
+  @media (min-width: 61.25rem) { :root { --cabecera: 4.25rem; } }
+  /* Anchor jumps land below the sticky header. */
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--cabecera) + env(safe-area-inset-top) + 1rem); -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  a, button, summary, label, select { touch-action: manipulation; }
+  body { @apply bg-blanco text-negro font-sans antialiased; font-size: 1.0625rem; line-height: 1.5; }
+  :focus-visible { outline: 2px solid var(--color-negro); outline-offset: 3px; }
+  ::selection { background: var(--color-pastel); color: var(--color-negro); }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@utility titular { font-family: var(--font-display); font-weight: 800; line-height: 0.98; letter-spacing: -0.025em; text-wrap: balance; }
+@utility titular-seccion { @apply titular; font-size: clamp(1.9rem, 1.2rem + 3vw, 3rem); }
+@utility filete { border: 1px solid var(--color-negro); }
+/* Side padding that also clears the notch in landscape (viewport-fit=cover in Base.astro). */
+@utility borde-x {
+  --pad: 1rem;
+  padding-left: max(var(--pad), env(safe-area-inset-left));
+  padding-right: max(var(--pad), env(safe-area-inset-right));
+  @variant sm { --pad: 2rem; }
+  @variant lg { --pad: 3.5rem; }
+}
+@utility contenedor { @apply mx-auto w-full max-w-[90rem] borde-x; }
+@utility seccion { @apply py-14 lg:py-24; }
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 py-3 font-semibold no-underline;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 150ms ease, color 150ms ease;
+  & svg { width: 1.25em; height: 1.25em; flex: none; }
+}
+@utility btn-negro { @apply btn bg-negro text-blanco; &:hover { background: #3a3340; } }
+@utility btn-borde { @apply btn filete bg-blanco text-negro; &:hover { background: var(--color-palido); } }
+@utility link { @apply underline decoration-1 underline-offset-[0.2em]; &:hover { text-decoration-thickness: 2px; } }
+/* Pastel price tag: the "etiqueta" motif. */
+@utility etiqueta { @apply rounded-[0.35rem] bg-pastel px-3 py-2; }
+@utility precio { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; line-height: 1; }
+
+/* Classes set before paint by the inline script in Base.astro, so nothing paints and then jumps when GSAP loads late. */
+.motion [data-hero-item], .motion [data-reveal] { visibility: hidden; }
+
+/* Side panels (menu and order): native <dialog> sliding in from the right. Page stays put while one is open. */
+html:has(.panel[open]) { overflow: hidden; }
+.panel { margin-right: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .panel, .panel::backdrop { transition: translate 260ms var(--ease-drawer), opacity 260ms var(--ease-drawer), overlay 260ms allow-discrete, display 260ms allow-discrete; }
+  .panel:not([open]) { translate: 100% 0; }
+  .panel:not([open])::backdrop { opacity: 0; }
+  @starting-style { .panel[open] { translate: 100% 0; } .panel[open]::backdrop { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel { transition: opacity 160ms ease, overlay 160ms allow-discrete, display 160ms allow-discrete; }
+  .panel:not([open]) { opacity: 0; }
+  @starting-style { .panel[open] { opacity: 0; } }
+}

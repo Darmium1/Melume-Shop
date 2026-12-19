@@ -1,0 +1,18 @@
+---
+import { LINEAS } from '../lib/content';
+// Grid of filete boxes, one per category; each opens the catalog already filtered.
+interface Props { categorias: { slug: string; nombre: string; lineas: readonly string[] }[]; linea?: string }
+const { categorias, linea } = Astro.props;
+const nombres = (ls: readonly string[]) => (ls.length === LINEAS.length ? 'Todas las líneas' : LINEAS.filter((l) => ls.includes(l.slug)).map((l) => l.nombre).join(' · '));
+const href = (slug: string) => `/catalogo?${new URLSearchParams({ ...(linea && { linea }), categoria: slug })}`;
+---
+<ul class="grid grid-cols-2 border-t border-l border-negro sm:grid-cols-3">
+  {categorias.map((c) => (
+    <li class="border-r border-b border-negro" data-reveal>
+      <a href={href(c.slug)} class="flex h-full min-h-28 flex-col justify-between gap-6 p-3 no-underline hover:bg-palido sm:p-4">
+        <span class="titular text-[clamp(1.15rem,0.9rem+1vw,1.5rem)] font-bold">{c.nombre}</span>
+        {!linea && <span class="text-sm text-gris">{nombres(c.lineas)}</span>}
+      </a>
+    </li>
+  ))}
+</ul>

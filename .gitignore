@@ -1,0 +1,10 @@
+!.env.example
+.astro/
+.cloudflare/
+.dev.vars
+.env
+.env.*
+.secrets
+capturas/
+dist/
+node_modules/

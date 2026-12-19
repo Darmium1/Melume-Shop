@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import Aviso from '../components/Aviso.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Carrito from '../components/Carrito.astro';
+import Pie from '../components/Pie.astro';
+import VolverArriba from '../components/VolverArriba.astro';
+import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
+import { getSite } from '../lib/content';
+// Same file the @fontsource CSS references, so Vite emits one hashed asset and the preload hits it.
+import display from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const { aviso, tienda, instagram } = await getSite();
+const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
+const dias: Record<string, string[]> = {
+  'Lunes a sábado': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+  Domingo: ['Sunday'],
+};
+const tiendaLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ClothingStore',
+  name: 'MeLuMe Showroom',
+  url: new URL('/', Astro.site),
+  telephone: `+${tienda.whatsapp}`,
+  address: { '@type': 'PostalAddress', streetAddress: tienda.direccion.split(',')[0], addressLocality: 'Posadas', addressRegion: 'Misiones', addressCountry: 'AR' },
+  // shortcut: solo traduce "Lunes a sábado" y "Domingo"; otros textos de días quedan fuera del schema.
+  openingHoursSpecification: tienda.horarios.filter((h) => dias[h.dias]).map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: dias[h.dias], opens: h.desde, closes: h.hasta })),
+  hasMap: tienda.mapa ?? undefined,
+  sameAs: Object.values(instagram).filter(Boolean),
+};
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MeLuMe Showroom" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content="es_AR" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={url} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(tiendaLd)} />
+    <!-- Hide animated elements before first paint only when motion is allowed (see global.css). -->
+    <script is:inline>{ const h = document.documentElement; h.classList.add('js'); if (matchMedia('(prefers-reduced-motion: no-preference)').matches) h.classList.add('motion'); }</script>
+  </head>
+  <body>
+    {aviso?.activo && <Aviso texto={aviso.texto} />}
+    <Cabecera instagram={instagram} />
+    <main><slot /></main>
+    <Pie />
+    <Carrito />
+    <VolverArriba />
+    <aside aria-label="WhatsApp"><WhatsAppFlotante numero={tienda.whatsapp} /></aside>
+    <script>import '../scripts/motion';</script>
+  </body>
+</html>

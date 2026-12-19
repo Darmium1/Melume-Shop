@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import SelectorLineas from '../components/SelectorLineas.astro';
+import Grilla from '../components/Grilla.astro';
+import Categorias from '../components/Categorias.astro';
+import Envios from '../components/Envios.astro';
+import ComoComprar from '../components/ComoComprar.astro';
+import Resena from '../components/Resena.astro';
+import Contacto from '../components/Contacto.astro';
+import Icono from '../components/Icono.astro';
+import { getSite } from '../lib/content';
+const { productos, categorias } = await getSite();
+const destacados = productos.filter((p) => p.destacado).slice(0, 8);
+---
+<Base title="MeLuMe Showroom · Ropa de mujer, hombre y kids en Posadas" description="Showroom de ropa en Posadas: mujer y talles grandes, hombre y kids. Precios a la vista, armás el pedido acá y lo cerramos por WhatsApp. Envíos a Posadas y Garupá.">
+  <section aria-labelledby="hero-titulo" class="border-b border-negro">
+    <div class="contenedor grid gap-6 pt-8 pb-10 sm:pt-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end lg:gap-14 lg:pt-16 lg:pb-16">
+      <div class="flex flex-col gap-4 lg:pb-4">
+        <h1 id="hero-titulo" class="titular text-[clamp(2.4rem,1.4rem+4.6vw,5.25rem)]">Ropa para toda la familia, con el precio a la vista</h1>
+        <p class="max-w-[40ch] text-[clamp(1.0625rem,1rem+0.3vw,1.25rem)]">Mujer y talles grandes, hombre y kids en un showroom de Posadas. Armás el pedido acá y lo cerramos juntos por WhatsApp.</p>
+        <p class="font-semibold">Envíos a domicilio en Posadas y Garupá, o retiro en el showroom.</p>
+      </div>
+      <SelectorLineas />
+    </div>
+  </section>
+
+  {destacados.length > 0 && (
+    <section aria-labelledby="destacados-titulo" class="border-b border-negro">
+      <div class="contenedor seccion">
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <h2 id="destacados-titulo" class="titular-seccion">Lo que más nos piden</h2>
+          <a href="/catalogo" class="link inline-flex min-h-11 items-center gap-1.5 font-semibold">Ver todo el catálogo <Icono nombre="flecha" class="size-5" /></a>
+        </div>
+        <Grilla productos={destacados} />
+      </div>
+    </section>
+  )}
+
+  <section aria-labelledby="categorias-titulo" class="border-b border-negro">
+    <div class="contenedor seccion">
+      <h2 id="categorias-titulo" class="titular-seccion mb-6">Buscá por categoría</h2>
+      <Categorias categorias={categorias} />
+    </div>
+  </section>
+
+  <Envios />
+  <ComoComprar />
+  <Resena />
+  <Contacto />
+</Base>

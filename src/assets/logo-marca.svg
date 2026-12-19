@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 142">
+  <!-- Versión compacta del logo (rombos + M) para el header y el favicon. -->
+  <g fill="none" stroke="#77727A" stroke-width="2.6"><path d="M67 5.5.5 72 67 138.5M67 5.5 97 35.5M133.5 72 67 138.5M83.4 5.5 149.4 72 83.4 138M83.4 5.5 75.2 13.7M17.4 72 83.4 138"/></g>
+  <path fill="#DDA7C9" d="M42 34.2h5v62.6h-5zM36.5 32.8h11.5v2.2H36.5zM45.5 32.8h12.5l17.8 59.8-3.4 6.6zM96.3 32.8h3.3L75.2 99.2h-2.8zM98.5 34.2h10.5v62.6H98.5zM96 32.8h22.5v2.2H96zM32 96.8h25v2.4H32zM90 96.8h28.5v2.4H90z"/>
+</svg>

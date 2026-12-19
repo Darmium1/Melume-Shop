@@ -1,0 +1,17 @@
+nombre: Bermuda de gabardina
+linea: hombre
+categoria: jeans-y-pantalones
+precio: 21900
+talles:
+  - '40'
+  - '42'
+  - '44'
+  - '46'
+colores:
+  - Beige
+  - Verde oliva
+fotos: []
+disponible: true
+destacado: false
+descripcion: ''
+ejemplo: true

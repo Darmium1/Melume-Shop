@@ -1,0 +1,17 @@
+nombre: Conjunto de algodón para bebé
+linea: kids
+categoria: bebes
+precio: 15900
+talles:
+  - '3m'
+  - '6m'
+  - '9m'
+  - '12m'
+colores:
+  - Rosa
+  - Gris
+fotos: []
+disponible: true
+destacado: true
+descripcion: ''
+ejemplo: true
